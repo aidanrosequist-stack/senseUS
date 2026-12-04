@@ -1,0 +1,10 @@
+# Supabase CLI config for the senseUS key project (a separate project in
+# the same Supabase account as the main app). It holds no data, only
+# secrets and the functions that use them. See key-project/README.md.
+project_id = "senseus-keys"
+
+[functions.voter-key-hook]
+# Called by Supabase Auth with a Standard Webhooks signature, not a user
+# login token, so the usual JWT check must be off. The function verifies
+# the signature itself.
+verify_jwt = false
