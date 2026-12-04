@@ -34,7 +34,9 @@ import { jsPDF } from "jspdf";
 import "jspdf-autotable"; // side-effect import: patches doc.autoTable(...) onto jsPDF's prototype
 import * as XLSX from "xlsx";
 import AdminCountryResults from "./AdminCountryResults";
-import { VERIFIED_EXPLANATION, countryLabel, fetchCountryResults } from "../lib/countryResults";
+import { EXPORT_MIN_GROUP, SUPPRESSION_NOTE, VERIFIED_EXPLANATION, countryLabel, fetchCountryResultsForExport } from "../lib/countryResults";
+
+const EXPORT_MIN_GROUP_LABEL = String(EXPORT_MIN_GROUP);
 
 // Same palette Activity.jsx uses for the 4 vote choices (VOTE_COLORS), so
 // a stance reads the same color here as it does on the voting UI itself.
@@ -406,7 +408,8 @@ export default function AdminQuestionTrend({ supabase }) {
       if (tallies[v.choice] !== undefined) tallies[v.choice] += 1;
     });
     const totalVotes = (voteRows || []).length;
-    const countryRows = await fetchCountryResults(supabase, questionId, asOf);
+    // Exports go to businesses, so small groups are folded/blanked (migration 116).
+    const countryRows = await fetchCountryResultsForExport(supabase, questionId, asOf);
     return { tallies, totalVotes, commentCount: commentCount || 0, flaggedCount: flaggedCount || 0, countryRows };
   }
 
@@ -447,10 +450,12 @@ export default function AdminQuestionTrend({ supabase }) {
       "Yes", "Leaning yes", "Leaning no", "No", "Yes side %",
       "Verified yes", "Verified leaning yes", "Verified leaning no", "Verified no", "Verified yes side %",
     ];
+    const small = `<${EXPORT_MIN_GROUP_LABEL}`;
     const body = countryRows.map((r) => [
-      countryLabel(r.country_code), r.respondents, r.verified_respondents,
+      countryLabel(r.country_code), r.respondents, r.verified_respondents ?? small,
       r.yes_count, r.ly_count, r.ln_count, r.no_count, r.pct_yes_side ?? "",
-      r.verified_yes_count, r.verified_ly_count, r.verified_ln_count, r.verified_no_count, r.verified_pct_yes_side ?? "",
+      r.verified_yes_count ?? small, r.verified_ly_count ?? small, r.verified_ln_count ?? small, r.verified_no_count ?? small,
+      r.verified_respondents == null ? small : (r.verified_pct_yes_side ?? ""),
     ]);
     const sheet = XLSX.utils.aoa_to_sheet([
       header,
@@ -458,6 +463,7 @@ export default function AdminQuestionTrend({ supabase }) {
       [],
       [VERIFIED_EXPLANATION],
       ["Yes side % = yes + leaning yes as a share of all four stances, integrity-weighted."],
+      [SUPPRESSION_NOTE],
     ]);
     sheet["!cols"] = [{ wch: 20 }, ...header.slice(1).map(() => ({ wch: 14 }))];
     return sheet;
@@ -640,9 +646,9 @@ export default function AdminQuestionTrend({ supabase }) {
         body: countryRows.map((r) => [
           countryLabel(r.country_code),
           r.respondents,
-          r.verified_respondents,
+          r.verified_respondents ?? `<${EXPORT_MIN_GROUP_LABEL}`,
           r.pct_yes_side == null ? "—" : `${r.pct_yes_side}%`,
-          r.verified_pct_yes_side == null ? "—" : `${r.verified_pct_yes_side}%`,
+          r.verified_respondents == null ? `<${EXPORT_MIN_GROUP_LABEL}` : (r.verified_pct_yes_side == null ? "—" : `${r.verified_pct_yes_side}%`),
         ]),
         styles: { fontSize: 9, font },
         headStyles: { fillColor: [45, 61, 202], font, fontStyle: "bold" },
@@ -651,6 +657,7 @@ export default function AdminQuestionTrend({ supabase }) {
       doc.setFontSize(7);
       doc.setTextColor(140, 140, 140);
       doc.text(VERIFIED_EXPLANATION, margin, doc.lastAutoTable.finalY + 5);
+      doc.text(doc.splitTextToSize(SUPPRESSION_NOTE, doc.internal.pageSize.getWidth() - margin * 2), margin, doc.lastAutoTable.finalY + 9);
     }
 
     doc.setFontSize(7);

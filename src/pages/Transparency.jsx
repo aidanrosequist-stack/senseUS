@@ -150,7 +150,7 @@ export default function Transparency() {
             <li>Full last name</li>
             <li>Phone number in our application database (retained only by Supabase Auth for login purposes)</li>
             <li>Email address</li>
-            <li>IP addresses</li>
+            <li>IP addresses in our own database</li>
             <li>Device fingerprints</li>
             <li>Location beyond country of residence</li>
             <li>Behavioral tracking or browsing history</li>
@@ -244,8 +244,8 @@ export default function Transparency() {
           <li>Row-level security on every database table</li>
           <li>Service role credentials stored server-side only, never in client code</li>
           <li>Two-factor authentication on all platform accounts (Supabase, Vercel, GitHub, Twilio)</li>
-          <li>Phone number discarded immediately after verification — not stored in the database</li>
-          <li>No IP addresses logged</li>
+          <li>Phone number kept only by our login provider (Supabase Auth), never in our application tables</li>
+          <li>No IP addresses recorded by our own application (our hosting and database providers keep standard server logs)</li>
         </ul>
         <p style={{ fontSize: '14px', lineHeight: 1.8, color: '#374151', marginBottom: '0.75rem' }}>
           Our full source code is published publicly at{' '}

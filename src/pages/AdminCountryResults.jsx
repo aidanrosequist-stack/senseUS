@@ -12,7 +12,7 @@
 // figure to lead with in B2B reports.
 
 import { useEffect, useState } from "react";
-import { VERIFIED_EXPLANATION, countryLabel, fetchCountryResults, rowFigures } from "../lib/countryResults";
+import { EXPORT_MIN_GROUP, VERIFIED_EXPLANATION, countryLabel, fetchCountryResults, rowFigures } from "../lib/countryResults";
 
 const cell = { padding: "6px 8px", borderBottom: "1px solid #f0f0f0", fontSize: 12, textAlign: "right", whiteSpace: "nowrap" };
 const headCell = { ...cell, color: "#666", fontWeight: 600, borderBottom: "1px solid #ddd" };
@@ -111,6 +111,7 @@ export default function AdminCountryResults({ supabase, question }) {
       )}
       <div style={{ fontSize: 10, color: "#aaa", marginTop: 6 }}>
         Yes side = yes + leaning yes, as a share of all four stances, integrity-weighted (same formula as the results card).
+        Full detail here is for admins only: exports combine countries with fewer than {EXPORT_MIN_GROUP} respondents into "Other countries".
       </div>
     </div>
   );
