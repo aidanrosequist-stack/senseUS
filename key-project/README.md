@@ -94,6 +94,7 @@ project). From then on, new votes and vote changes record voter_key.
    ```
    curl -s -X POST https://<KEY_PROJECT_REF>.supabase.co/functions/v1/voter-key-lookup -d "{}"
    ```
+   (In Windows PowerShell, type `curl.exe` instead of `curl`.)
    It should print `{"error":"Unauthorized"}`. (`Service misconfigured`
    means a secret is missing in the key project.)
 
