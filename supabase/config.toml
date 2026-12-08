@@ -82,3 +82,10 @@ verify_jwt = false
 entrypoint = "./functions/backfill-voter-keys/index.ts"
 # Run by hand (step 3 of the vote pseudonymization plan). Gated by the
 # function's own KEY_SERVICE_SECRET check, not a user login.
+
+[functions.run-vote-job]
+enabled = true
+verify_jwt = false
+entrypoint = "./functions/run-vote-job/index.ts"
+# Called by pg_cron (migration 120) with the service role key, which the
+# function checks itself, like the other cron-only functions.

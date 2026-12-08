@@ -1,5 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts"
 import { createClient } from "jsr:@supabase/supabase-js@2"
+import { runVoteJob } from "../_shared/voteJobs.ts"
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!
 const SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
@@ -46,14 +47,20 @@ Deno.serve(async (req) => {
   }
 
   try {
-    const { data, error } = await adminClient.rpc("calculate_all_resonance_scores")
-    if (error) throw error
+    // Since migration 119: runs with the voter_key list from the key
+    // project (see ../_shared/voteJobs.ts) instead of calling the SQL
+    // function directly.
+    const report = await runVoteJob(adminClient, "calculate_all_resonance_scores", {
+      lookupUrl: Deno.env.get("KEY_LOOKUP_URL"),
+      serviceSecret: Deno.env.get("KEY_SERVICE_SECRET"),
+    })
+    const data = report.result
 
     // Best-effort — see migration 033_function_heartbeats.sql. A failed
     // heartbeat write should never fail the actual job.
     const { error: heartbeatError } = await adminClient.rpc("record_function_heartbeat", {
       p_function_name: "calculate-resonance",
-      p_details: { profiles_updated: data },
+      p_details: { profiles_updated: data, owner_mode: report.mode },
     })
     if (heartbeatError) console.error("record_function_heartbeat failed:", heartbeatError)
 
