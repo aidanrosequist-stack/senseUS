@@ -75,3 +75,10 @@ entrypoint = "./functions/process-account-deletions/index.ts"
 # implicit. Worth confirming in the Supabase dashboard (Settings -> Edge
 # Functions) that this matches what's actually deployed, since config.toml
 # only takes effect on the next `supabase functions deploy`.
+
+[functions.backfill-voter-keys]
+enabled = true
+verify_jwt = false
+entrypoint = "./functions/backfill-voter-keys/index.ts"
+# Run by hand (step 3 of the vote pseudonymization plan). Gated by the
+# function's own KEY_SERVICE_SECRET check, not a user login.
