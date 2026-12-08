@@ -114,10 +114,16 @@ sign-in hook was off).
    supabase functions deploy backfill-voter-keys --project-ref <MAIN_PROJECT_REF> --no-verify-jwt
    ```
 4. In PowerShell, load the secret without it showing on screen or in
-   your history (paste `KEY_SERVICE_SECRET` from Bitwarden at the prompt):
+   your history (paste `KEY_SERVICE_SECRET` from Bitwarden at the prompt
+   with **Ctrl+Shift+V**; plain Ctrl+V or right-click can cut the paste
+   short at a hidden prompt):
    ```
    $s = [Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.InteropServices.Marshal]::SecureStringToBSTR((Read-Host -AsSecureString "Secret")))
+   $s.Length
    ```
+   The length must be 64. Alternatively, copy it from Bitwarden and run
+   `$s = (Get-Clipboard).Trim()`, then copy something else to clear the
+   clipboard.
 5. **Dry run** (writes nothing; checks the secrets and that the key
    project agrees with the keys already on your newest votes):
    ```
