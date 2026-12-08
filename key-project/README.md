@@ -18,11 +18,16 @@ otherwise.
 - `voter-key-hook`: Supabase Auth "Custom Access Token" hook. Adds
   `voter_key = HMAC-SHA256(VOTER_KEY_SECRET, user_id)` (hex) and
   `voter_key_version` to every login token the main project issues.
+- `voter-key-lookup`: for senseUS's own server code only. Given up to
+  500 login IDs, returns their voter_keys. Callers must send
+  `LOOKUP_SECRET` in the `x-key-service-secret` header. Used for the
+  one-time conversion of existing votes, and later by account deletion,
+  data export, Compare and ?Party, which need someone else's key.
 
 Tests (Node 22+, from the repo root):
 
 ```
-node --experimental-strip-types --test key-project/test/voter-key-hook.test.mjs
+node --experimental-strip-types --test key-project/test/voter-key-hook.test.mjs key-project/test/voter-key-lookup.test.mjs
 ```
 
 ## Setup (step 1 of the plan; no data changes)
@@ -68,6 +73,29 @@ node --experimental-strip-types --test key-project/test/voter-key-hook.test.mjs
 (Authentication → Hooks). Sign-in goes back to exactly how it was;
 nothing else depends on the hook yet. The key project's function logs
 say why (most often a missing or mistyped secret).
+
+## Setup, step 2 (lookup function; no data changes)
+
+Do this after pushing migration 117 (`supabase db push` in the main
+project). From then on, new votes and vote changes record voter_key.
+
+1. **Generate a second secret on your own computer** (same command as
+   above). Save it in Bitwarden as "senseUS LOOKUP_SECRET". This one can
+   be replaced any time; it only guards the lookup function.
+2. **Store it in the key project:** Edge Functions → Secrets → add
+   `LOOKUP_SECRET`.
+3. **Store the same value in the MAIN project:** Edge Functions → Secrets
+   → add `KEY_SERVICE_SECRET`. (Its later callers live there.)
+4. **Deploy**, from the repo root:
+   ```
+   supabase functions deploy voter-key-lookup --workdir key-project --project-ref <KEY_PROJECT_REF> --no-verify-jwt
+   ```
+5. **Check it refuses strangers:**
+   ```
+   curl -s -X POST https://<KEY_PROJECT_REF>.supabase.co/functions/v1/voter-key-lookup -d "{}"
+   ```
+   It should print `{"error":"Unauthorized"}`. (`Service misconfigured`
+   means a secret is missing in the key project.)
 
 ## Keeping it healthy
 
