@@ -1277,14 +1277,14 @@ export default function Activity() {
                       onTogglePin={() => togglePinComment(c.id)}
                       onLongPress={(comment) => setActionSheet({
                         title: comment.questions?.text,
-                        // "View this question" first and "Change my vote"
+                        // "Change my vote" first and "See the conversation"
                         // second, same ordering as every other longpress
-                        // sheet in this file — and change-vote added here
-                        // for the first time, since a comment is tied to a
-                        // real vote just like History/Shifts are.
+                        // sheet (Aidan, 2026-12-09) — change-vote is here
+                        // since a comment is tied to a real vote just like
+                        // History/Shifts are.
                         actions: [
-                          { label: 'View this question', onClick: () => navigate(`/conversation/${comment.questions?.id}`) },
                           { label: 'Change my vote', onClick: () => navigate(`/vote?question=${comment.questions?.id}&currentVote=${comment.voteChoice}`) },
+                          { label: 'See the conversation', onClick: () => navigate(`/conversation/${comment.questions?.id}`) },
                           { label: 'Share this question', onClick: () => shareQuestion(comment.questions) },
                           { label: 'Share your comment', onClick: () => shareComment(comment) },
                           {
@@ -1293,8 +1293,8 @@ export default function Activity() {
                           },
                           {
                             label: partyLists.lists.length > 1
-                              ? 'Add to a ?Party! list'
-                              : partyLists.isInAnyList(comment.questions?.id) ? 'Remove from ?Party! list' : 'Add to ?Party! list',
+                              ? '?Party! this question'
+                              : partyLists.isInAnyList(comment.questions?.id) ? 'Remove from ?Party! list' : '?Party! this question',
                             onClick: () => togglePartyQuestion(comment.questions?.id),
                           },
                         ],
@@ -1351,8 +1351,8 @@ export default function Activity() {
                       onLongPress={(s) => setActionSheet({
                         title: s.questions?.text,
                         actions: [
-                          { label: 'View this question', onClick: () => navigate(`/conversation/${s.questions?.id}`) },
                           { label: 'Change my vote', onClick: () => navigate(`/vote?question=${s.questions?.id}&currentVote=${s.choice}`) },
+                          { label: 'See the conversation', onClick: () => navigate(`/conversation/${s.questions?.id}`) },
                           { label: 'Share this question', onClick: () => shareQuestion(s.questions) },
                           {
                             label: pinnedQuestionIds.has(s.questions?.id) ? 'Unpin this question' : 'Pin this question',
@@ -1360,8 +1360,8 @@ export default function Activity() {
                           },
                           {
                             label: partyLists.lists.length > 1
-                              ? 'Add to a ?Party! list'
-                              : partyLists.isInAnyList(s.questions?.id) ? 'Remove from ?Party! list' : 'Add to ?Party! list',
+                              ? '?Party! this question'
+                              : partyLists.isInAnyList(s.questions?.id) ? 'Remove from ?Party! list' : '?Party! this question',
                             onClick: () => togglePartyQuestion(s.questions?.id),
                           },
                         ],
@@ -1393,7 +1393,7 @@ export default function Activity() {
                         // no vote on it yet to change (that's what the
                         // card's own "Revisit →" button is for).
                         actions: [
-                          { label: 'View this question', onClick: () => navigate(`/conversation/${s.questions?.id}`) },
+                          { label: 'See the conversation', onClick: () => navigate(`/conversation/${s.questions?.id}`) },
                           { label: 'Share this question', onClick: () => shareQuestion(s.questions) },
                           {
                             label: pinnedQuestionIds.has(s.questions?.id) ? 'Unpin this question' : 'Pin this question',
@@ -1401,8 +1401,8 @@ export default function Activity() {
                           },
                           {
                             label: partyLists.lists.length > 1
-                              ? 'Add to a ?Party! list'
-                              : partyLists.isInAnyList(s.questions?.id) ? 'Remove from ?Party! list' : 'Add to ?Party! list',
+                              ? '?Party! this question'
+                              : partyLists.isInAnyList(s.questions?.id) ? 'Remove from ?Party! list' : '?Party! this question',
                             onClick: () => togglePartyQuestion(s.questions?.id),
                           },
                         ],
@@ -1458,8 +1458,8 @@ export default function Activity() {
                         // from the start rather than a fallback most people
                         // never discover.
                         actions: [
-                          { label: 'View this question', onClick: () => navigate(`/conversation/${v.questions?.id}`) },
                           { label: 'Change my vote', onClick: () => navigate(`/vote?question=${v.questions?.id}&currentVote=${v.choice}`) },
+                          { label: 'See the conversation', onClick: () => navigate(`/conversation/${v.questions?.id}`) },
                           { label: 'Share this question', onClick: () => shareQuestion(v.questions) },
                           {
                             label: pinnedQuestionIds.has(v.questions?.id) ? 'Unpin this question' : 'Pin this question',
@@ -1467,8 +1467,8 @@ export default function Activity() {
                           },
                           {
                             label: partyLists.lists.length > 1
-                              ? 'Add to a ?Party! list'
-                              : partyLists.isInAnyList(v.questions?.id) ? 'Remove from ?Party! list' : 'Add to ?Party! list',
+                              ? '?Party! this question'
+                              : partyLists.isInAnyList(v.questions?.id) ? 'Remove from ?Party! list' : '?Party! this question',
                             onClick: () => togglePartyQuestion(v.questions?.id),
                           },
                         ],
@@ -1521,16 +1521,16 @@ export default function Activity() {
                         onLongPress={(p) => setActionSheet({
                           title: p.text,
                           actions: [
-                            { label: 'View this question', onClick: () => navigate(`/conversation/${p.question_id}`) },
                             ...(p.userVoteChoice
                               ? [{ label: 'Change my vote', onClick: () => navigate(`/vote?question=${p.question_id}&currentVote=${p.userVoteChoice}`) }]
                               : []),
+                            { label: 'See the conversation', onClick: () => navigate(`/conversation/${p.question_id}`) },
                             { label: 'Share this question', onClick: () => shareQuestion({ question_number: p.question_number }) },
                             { label: 'Unpin this question', onClick: () => togglePinQuestion(p.question_id) },
                             {
                               label: partyLists.lists.length > 1
-                                ? 'Add to a ?Party! list'
-                                : partyLists.isInAnyList(p.question_id) ? 'Remove from ?Party! list' : 'Add to ?Party! list',
+                                ? '?Party! this question'
+                                : partyLists.isInAnyList(p.question_id) ? 'Remove from ?Party! list' : '?Party! this question',
                               onClick: () => togglePartyQuestion(p.question_id),
                             },
                           ],
@@ -1556,7 +1556,6 @@ export default function Activity() {
                         onLongPress={(p) => setActionSheet({
                           title: p.question_text,
                           actions: [
-                            { label: 'View this question', onClick: () => navigate(`/conversation/${p.question_id}`) },
                             // Only offered on your own pinned comment — get_pinned_comments()'s
                             // vote_choice is the comment's own frozen snapshot, which for someone
                             // ELSE's comment isn't the current viewer's vote at all, so "change my
@@ -1564,6 +1563,7 @@ export default function Activity() {
                             ...(p.is_own
                               ? [{ label: 'Change my vote', onClick: () => navigate(`/vote?question=${p.question_id}&currentVote=${p.vote_choice}`) }]
                               : []),
+                            { label: 'See the conversation', onClick: () => navigate(`/conversation/${p.question_id}`) },
                             { label: 'Share this question', onClick: () => shareQuestion({ question_number: p.question_number }) },
                             ...(p.question_number
                               ? [{
@@ -1574,8 +1574,8 @@ export default function Activity() {
                             { label: 'Unpin this comment', onClick: () => togglePinComment(p.comment_id) },
                             {
                               label: partyLists.lists.length > 1
-                                ? 'Add to a ?Party! list'
-                                : partyLists.isInAnyList(p.question_id) ? 'Remove from ?Party! list' : 'Add to ?Party! list',
+                                ? '?Party! this question'
+                                : partyLists.isInAnyList(p.question_id) ? 'Remove from ?Party! list' : '?Party! this question',
                               onClick: () => togglePartyQuestion(p.question_id),
                             },
                           ],
@@ -1679,10 +1679,10 @@ export default function Activity() {
                                         onLongPress={(p) => setActionSheet({
                                           title: p.text,
                                           actions: [
-                                            { label: 'View this question', onClick: () => navigate(`/conversation/${p.question_id}`) },
                                             ...(p.userVoteChoice
                                               ? [{ label: 'Change my vote', onClick: () => navigate(`/vote?question=${p.question_id}&currentVote=${p.userVoteChoice}`) }]
                                               : [{ label: 'Vote on this question', onClick: () => navigate(`/vote?question=${p.question_id}`) }]),
+                                            { label: 'See the conversation', onClick: () => navigate(`/conversation/${p.question_id}`) },
                                             { label: 'Share this question', onClick: () => shareQuestion({ question_number: p.question_number }) },
                                             { label: 'Remove from this list', onClick: () => {
                                               partyLists.removeFromList(list.id, p.question_id)

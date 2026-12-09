@@ -935,16 +935,26 @@ export default function Explore() {
           title={actionSheetQuestion.text}
           onClose={() => setActionSheetQuestion(null)}
           actions={[
+            // Same wording and order as Activity's longpress sheets
+            // (Aidan, 2026-12-09). Archived questions are closed to vote
+            // changes, so they only offer the conversation.
+            ...(userVotes[actionSheetQuestion.id]
+              ? [
+                  ...(actionSheetQuestion.archived_at
+                    ? []
+                    : [{ label: 'Change my vote', onClick: () => navigate(`/vote?question=${actionSheetQuestion.id}&currentVote=${userVotes[actionSheetQuestion.id]}`, { state: { from: '/explore' } }) }]),
+                  { label: 'See the conversation', onClick: () => navigate(`/conversation/${actionSheetQuestion.id}`) },
+                ]
+              : [{ label: 'Vote on this question', onClick: () => handleThumbnailClick(actionSheetQuestion) }]),
             { label: 'Share this question', onClick: () => shareQuestionCard(actionSheetQuestion) },
-            { label: 'View', onClick: () => handleThumbnailClick(actionSheetQuestion) },
             {
               label: pinnedQuestions.has(actionSheetQuestion.id) ? 'Unpin this question' : 'Pin this question',
               onClick: () => togglePinQuestion(actionSheetQuestion.id),
             },
             {
               label: partyLists.lists.length > 1
-                ? 'Add to a ?Party! list'
-                : partyLists.isInAnyList(actionSheetQuestion.id) ? 'Remove from ?Party! list' : 'Add to ?Party! list',
+                ? '?Party! this question'
+                : partyLists.isInAnyList(actionSheetQuestion.id) ? 'Remove from ?Party! list' : '?Party! this question',
               onClick: () => togglePartyQuestion(actionSheetQuestion.id),
             },
           ]}
