@@ -156,7 +156,10 @@ export default function Party() {
   const [voteError, setVoteError] = useState(null)
 
   const loadPartyData = useCallback(async (partyId, p_token) => {
-    const { data: resultsData, error: resultsErr } = await supabase.rpc('get_party_results', { p_token })
+    // Since migration 122: the party-results edge function, which finds
+    // participants' votes by voter_key. Same rows as the old RPC.
+    const { data: resultsBody, error: resultsErr } = await supabase.functions.invoke('party-results', { body: { token: p_token } })
+    const resultsData = resultsBody?.rows
 
     if (resultsErr || !resultsData || resultsData.length === 0) {
       setMode('voting')

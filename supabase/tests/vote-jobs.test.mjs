@@ -91,3 +91,35 @@ test("runVoteJob passes on a key-project refusal", async () => {
     globalThis.fetch = realFetch
   }
 })
+
+import { lookupVoterKeys } from "../functions/_shared/voteJobs.ts"
+
+test("lookupVoterKeys returns every key, deduplicated and lowercased", async () => {
+  const realFetch = globalThis.fetch
+  const seen = []
+  globalThis.fetch = async (_url, init) => {
+    const { user_ids } = JSON.parse(init.body)
+    seen.push(user_ids.length)
+    return new Response(JSON.stringify({ voter_keys: Object.fromEntries(user_ids.map((id) => [id, key(id)])) }), { status: 200 })
+  }
+  try {
+    const a = uid(1), b = uid(2)
+    const out = await lookupVoterKeys([a, b, a.toUpperCase()], { lookupUrl: "https://k.example/f", serviceSecret: "s".repeat(40) })
+    assert.deepEqual(out, { [a]: key(a), [b]: key(b) })
+    assert.deepEqual(seen, [2])
+    assert.deepEqual(await lookupVoterKeys([], { lookupUrl: "https://k.example/f", serviceSecret: "s".repeat(40) }), {})
+  } finally {
+    globalThis.fetch = realFetch
+  }
+})
+
+test("lookupVoterKeys refuses partial answers and missing secrets", async () => {
+  const realFetch = globalThis.fetch
+  globalThis.fetch = async () => new Response(JSON.stringify({ voter_keys: {} }), { status: 200 })
+  try {
+    await assert.rejects(lookupVoterKeys([uid(1)], { lookupUrl: "https://k.example/f", serviceSecret: "s".repeat(40) }), /no valid voter_key/)
+    await assert.rejects(lookupVoterKeys([uid(1)], { lookupUrl: undefined, serviceSecret: "s".repeat(40) }), /KEY_LOOKUP_URL/)
+  } finally {
+    globalThis.fetch = realFetch
+  }
+})

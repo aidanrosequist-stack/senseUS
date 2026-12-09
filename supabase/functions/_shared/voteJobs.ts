@@ -94,3 +94,37 @@ export async function runVoteJob(
   if (error) throw new Error(`run_vote_job(${job}): ${error.message}`)
   return data
 }
+
+// For request-time features that need specific people's voter_keys
+// (Compare, ?Party! results, account deletion, data exports; step 5,
+// migration 122). Throws unless every id gets a valid key.
+export async function lookupVoterKeys(
+  userIds: string[],
+  env: { lookupUrl: string | undefined; serviceSecret: string | undefined },
+): Promise<Record<string, string>> {
+  if (!env.lookupUrl?.startsWith("https://") || !env.serviceSecret || env.serviceSecret.length < 32) {
+    throw new Error("KEY_LOOKUP_URL or KEY_SERVICE_SECRET is missing in this project's Edge Function secrets")
+  }
+  const ids = [...new Set(userIds.map((id) => id.toLowerCase()))]
+  const keys: Record<string, string> = {}
+  if (ids.length === 0) return keys
+  const lookup = keyDepsFor(null, env.lookupUrl, env.serviceSecret).lookup
+  for (let i = 0; i < ids.length; i += LOOKUP_BATCH) {
+    const batch = ids.slice(i, i + LOOKUP_BATCH)
+    const got = await lookup(batch)
+    for (const id of batch) {
+      const k = got[id]
+      if (typeof k !== "string" || !KEY.test(k)) {
+        throw new Error(`Key project returned no valid voter_key for ${id.slice(0, 8)}…`)
+      }
+      keys[id] = k
+    }
+  }
+  return keys
+}
+
+export function keyEnv() {
+  // deno-lint-ignore no-explicit-any
+  const env = (globalThis as any).Deno?.env
+  return { lookupUrl: env?.get("KEY_LOOKUP_URL"), serviceSecret: env?.get("KEY_SERVICE_SECRET") }
+}

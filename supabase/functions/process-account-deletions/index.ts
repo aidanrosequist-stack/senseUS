@@ -1,5 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts"
 import { createClient } from "jsr:@supabase/supabase-js@2"
+import { keyEnv, lookupVoterKeys } from "../_shared/voteJobs.ts"
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!
 // Was "SERVICE_ROLE_KEY" — Supabase only ever auto-injects
@@ -85,6 +86,18 @@ Deno.serve(async (req) => {
     return new Response(JSON.stringify({ error: fetchError.message }), { status: 500 })
   }
 
+  // Votes are found by voter_key (vote pseudonymization plan, step 5):
+  // once votes no longer carry user_id (step 6), deleting the profile
+  // won't cascade to them. Fetch every key for this batch first; if the
+  // key project can't answer, stop before deleting anyone.
+  let voterKeys: Record<string, string> = {}
+  try {
+    voterKeys = await lookupVoterKeys((dueForDeletion || []).map((r) => r.id), keyEnv())
+  } catch (err) {
+    console.error("voter key lookup failed; no accounts deleted this run:", err)
+    return new Response(JSON.stringify({ error: "voter key lookup failed" }), { status: 500 })
+  }
+
   const outcomes = await mapWithConcurrency(dueForDeletion || [], 5, async (row) => {
     try {
       // Clear any anomaly_log rows that reference this user as the
@@ -92,7 +105,14 @@ Deno.serve(async (req) => {
       // the profile delete below.
       await adminClient.from("anomaly_log").update({ resolved_by: null }).eq("resolved_by", row.id)
 
-      // Deleting the profile row cascades through votes, comments,
+      // The person's votes and vote changes, by voter_key.
+      const voterKey = voterKeys[row.id.toLowerCase()]
+      const { error: changesError } = await adminClient.from("vote_changes").delete().eq("voter_key", voterKey)
+      if (changesError) throw changesError
+      const { error: votesError } = await adminClient.from("votes").delete().eq("voter_key", voterKey)
+      if (votesError) throw votesError
+
+      // Deleting the profile row cascades through comments,
       // notifications, and everything else tied to user_id.
       const { error: profileError } = await adminClient.from("profiles").delete().eq("id", row.id)
       if (profileError) throw profileError

@@ -17,6 +17,7 @@
 
 import "jsr:@supabase/functions-js/edge-runtime.d.ts"
 import { createClient } from "jsr:@supabase/supabase-js@2"
+import { keyEnv, lookupVoterKeys } from "../_shared/voteJobs.ts"
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
@@ -84,6 +85,11 @@ function escapeHtml(value: unknown): string {
 }
 
 async function buildExportData(userId: string) {
+  // The person's votes are found by their voter_key (vote pseudonymization
+  // plan, step 5). Throws if the key project can't answer, so this export
+  // is marked failed rather than going out without its votes.
+  const voterKey = (await lookupVoterKeys([userId], keyEnv()))[userId.toLowerCase()]
+
   const [profileRes, votesRes, changesRes, commentsRes, resonancesRes] = await Promise.all([
     adminClient
       .from("profiles")
@@ -95,11 +101,11 @@ async function buildExportData(userId: string) {
     adminClient
       .from("votes")
       .select("choice, created_at, updated_at, change_count, questions(question_number, text)")
-      .eq("user_id", userId),
+      .eq("voter_key", voterKey),
     adminClient
       .from("vote_changes")
       .select("previous_choice, new_choice, changed_at, questions(question_number, text)")
-      .eq("user_id", userId),
+      .eq("voter_key", voterKey),
     adminClient
       .from("comments")
       .select("body, is_deleted, created_at, updated_at, questions(question_number, text)")

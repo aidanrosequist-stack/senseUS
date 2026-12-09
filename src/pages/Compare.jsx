@@ -99,12 +99,15 @@ export default function Compare() {
     // migration 051). The RPC always returns the view's full column set,
     // so this just keeps destructuring the same fields as before.
     const [{ data: sharedRows }, { data: otherProfile }, { data: myProfile }] = await Promise.all([
-      supabase.rpc('get_comparison', { p_other_id: otherId }),
+      // Since migration 122 this goes through the compare-votes edge
+      // function, which only answers the two people on an accepted
+      // comparison and finds both sides' votes by voter_key.
+      supabase.functions.invoke('compare-votes', { body: { token: tr.token } }),
       supabase.rpc('get_public_profiles', { p_user_ids: [otherId] }).single(),
       supabase.rpc('get_public_profiles', { p_user_ids: [user.id] }).single(),
     ])
 
-    const enriched = (sharedRows || []).map(r => ({
+    const enriched = (sharedRows?.rows || []).map(r => ({
       questionId: r.question_id,
       mine: r.mine,
       theirs: r.theirs,
