@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback, useRef } from 'react'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { useParams, Link } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
+import { getVoterKey } from '../lib/voterKey'
 import { useAuth } from '../hooks/useAuth'
 import LoadingSpinner from '../components/ui/LoadingSpinner'
 
@@ -75,10 +76,11 @@ export default function QuestionPreview() {
         )
 
          if (user) {
+          const voterKey = await getVoterKey()
           const { data: voteRow } = await supabase
             .from('votes')
             .select('id')
-            .eq('user_id', user.id)
+            .eq('voter_key', voterKey)
             .eq('question_id', q.id)
             .maybeSingle()
           if (ignore) return

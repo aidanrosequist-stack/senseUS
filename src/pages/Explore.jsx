@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
+import { getVoterKey } from '../lib/voterKey'
 import { useAuth } from '../hooks/useAuth'
 import { Skeleton } from '../components/ui/Skeleton'
 import { useLongPress, LONG_PRESS_NO_SELECT } from '../hooks/useLongPress'
@@ -320,10 +321,11 @@ export default function Explore() {
         setQuestions(shuffle(questionsData || []))
 
         // Fetch user's votes
+        const voterKey = await getVoterKey()
         const { data: votesData } = await supabase
           .from('votes')
           .select('question_id, choice')
-          .eq('user_id', user.id)
+          .eq('voter_key', voterKey)
 
         const votesMap = {}
         ;(votesData || []).forEach(v => { votesMap[v.question_id] = v.choice })

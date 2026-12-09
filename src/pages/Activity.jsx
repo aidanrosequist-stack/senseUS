@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
+import { getVoterKey } from '../lib/voterKey'
 import { useAuth } from '../hooks/useAuth'
 import { Skeleton, SkeletonCard } from '../components/ui/Skeleton'
 import { useLongPress, LONG_PRESS_NO_SELECT } from '../hooks/useLongPress'
@@ -752,11 +753,12 @@ export default function Activity() {
     )
 
     const questionIds = [...new Set(pageComments.map(c => c.questions?.id).filter(Boolean))]
+    const voterKey = await getVoterKey()
     const { data: ownVotes } = questionIds.length
       ? await supabase
           .from('votes')
           .select('question_id, choice')
-          .eq('user_id', user.id)
+          .eq('voter_key', voterKey)
           .in('question_id', questionIds)
       : { data: [] }
     const voteByQuestion = new Map((ownVotes || []).map(v => [v.question_id, v.choice]))
@@ -792,13 +794,14 @@ export default function Activity() {
   }
 
   async function fetchShifts() {
+    const voterKey = await getVoterKey()
     const { data: userVotes } = await supabase
       .from('votes')
       .select(`
         choice, created_at, pct_yes_at_vote,
         questions (id, text, category, question_number)
       `)
-      .eq('user_id', user.id)
+      .eq('voter_key', voterKey)
       .order('created_at', { ascending: false })
       .limit(20)
 
@@ -865,13 +868,14 @@ export default function Activity() {
     // Capped at 50 — same reasoning as fetchComments/fetchRevisit. A
     // long-tenured user's full vote history could otherwise be thousands
     // of unbounded, unvirtualized rows.
+    const voterKey = await getVoterKey()
     const { data: votesData } = await supabase
       .from('votes')
       .select(`
         id, choice, created_at, updated_at, pct_yes_at_vote, pct_no_at_vote,
         questions (id, text, category, question_number)
       `)
-      .eq('user_id', user.id)
+      .eq('voter_key', voterKey)
       .order('created_at', { ascending: false })
       .limit(50)
 
@@ -927,10 +931,11 @@ export default function Activity() {
     const questionIds = (pinsData || []).map(p => p.question_id)
     const voteMap = {}
     if (questionIds.length > 0) {
+      const voterKey = await getVoterKey()
       const { data: votesData } = await supabase
         .from('votes')
         .select('question_id, choice')
-        .eq('user_id', user.id)
+        .eq('voter_key', voterKey)
         .in('question_id', questionIds)
       ;(votesData || []).forEach(v => { voteMap[v.question_id] = v.choice })
     }
@@ -984,9 +989,10 @@ export default function Activity() {
       return
     }
 
+    const voterKey = await getVoterKey()
     const [{ data: questionsData }, { data: votesData }] = await Promise.all([
       supabase.from('questions').select('id, text, category, question_number').in('id', questionIds),
-      supabase.from('votes').select('question_id, choice').eq('user_id', user.id).in('question_id', questionIds),
+      supabase.from('votes').select('question_id, choice').eq('voter_key', voterKey).in('question_id', questionIds),
     ])
 
     const questionMap = {}

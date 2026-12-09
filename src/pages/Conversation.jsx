@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from 'react'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { useParams, useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
+import { getVoterKey } from '../lib/voterKey'
 import { useAuth } from '../hooks/useAuth'
 import { IconWaveSine, IconCornerDownRight, IconNews, IconThumbUp, IconThumbDown, IconGift } from '@tabler/icons-react'
 import { checkComment } from '../lib/moderation'
@@ -653,6 +654,7 @@ export default function Conversation() {
       try {
         // None of these five queries depend on each other's results, so
         // fetch them all together instead of one round trip at a time.
+        const voterKey = user ? await getVoterKey() : null
         const [
           { data: q },
           { data: vote },
@@ -672,7 +674,7 @@ export default function Conversation() {
                 .from('votes')
                 .select('choice')
                 .eq('question_id', questionId)
-                .eq('user_id', user.id)
+                .eq('voter_key', voterKey)
                 .single()
             : Promise.resolve({ data: null }),
           // Current vote tally for this question, for the breakdown bar.

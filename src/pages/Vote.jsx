@@ -1,4 +1,5 @@
 import { supabase } from '../lib/supabase'
+import { getVoterKey } from '../lib/voterKey'
 import { useAuth } from '../hooks/useAuth'
 import { useQuestions } from '../hooks/useQuestions'
 import QuestionFlow from '../components/vote/QuestionFlow'
@@ -154,10 +155,11 @@ export default function Vote() {
         // was recorded correctly (confirmed via /activity). A live
         // lookup here is correct regardless of which link shape got the
         // user here or how stale the URL in their history is.
+        const voterKey = await getVoterKey()
         const { data: myVoteRow } = await supabase
           .from('votes')
           .select('choice')
-          .eq('user_id', user.id)
+          .eq('voter_key', voterKey)
           .eq('question_id', targetQuestionId)
           .maybeSingle()
 
