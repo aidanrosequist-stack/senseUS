@@ -273,6 +273,24 @@ function HistoryCard({ vote, snapshotMap, onLongPress }) {
   )
 }
 
+// The ?Party! tab's three sections (Your Lists, Your Parties, Compare)
+// each get a heading and a one-line description, and every section after
+// the first sits below a divider, so where one ends and the next begins is
+// obvious (Aidan, 2026-12-09).
+function PartyTabSection({ title, description, first = false, children }) {
+  return (
+    <section style={first ? { marginBottom: '1.75rem' } : { borderTop: '1px solid #E5E7EB', paddingTop: '1.5rem', marginBottom: '1.75rem' }}>
+      <div style={{ fontSize: '15px', fontWeight: 700, color: '#1A1A1A', marginBottom: '4px', fontFamily: 'Merriweather, serif' }}>
+        {title}
+      </div>
+      <div style={{ fontSize: '12px', color: '#6B7280', lineHeight: 1.5, marginBottom: '12px' }}>
+        {description}
+      </div>
+      {children}
+    </section>
+  )
+}
+
 // Matches Conversation.jsx's getDisplayName(profile) exactly — get_pinned_comments()
 // (migration 077) returns the same display fields flattened onto the row
 // instead of nested under a `profiles` key, so this takes the row itself.
@@ -474,6 +492,9 @@ export default function Activity() {
   const [partyPickerQuestionId, setPartyPickerQuestionId] = useState(null)
   const [partyListCards, setPartyListCards] = useState(new Map()) // list_id -> cardItem[]
   const [myParties, setMyParties] = useState([])
+  // Comparisons you've sent or received (migration 124), listed in the
+  // ?Party! tab's Compare section.
+  const [myComparisons, setMyComparisons] = useState([])
   const [expandedListId, setExpandedListId] = useState(null)
   const [newListName, setNewListName] = useState('')
   const [creatingList, setCreatingList] = useState(false)
@@ -678,6 +699,7 @@ export default function Activity() {
     // inside it, on demand rather than auto-fired.
     setComparisonLink(`https://senseus.app/compare/${data.token}`)
     setComparisonCopyState('idle')
+    fetchMyComparisons()
   }
 
   async function copyComparisonLink() {
@@ -1022,6 +1044,11 @@ export default function Activity() {
     setMyParties(data || [])
   }
 
+  async function fetchMyComparisons() {
+    const { data } = await supabase.rpc('get_my_comparisons')
+    setMyComparisons(data || [])
+  }
+
   // Swipe-to-delete on a completed/expired party row (see SwipeToDelete
   // and its disabled={p.status === 'open'} below -- an open party can't
   // be swiped at all, matching hide_party()'s own server-side check).
@@ -1042,7 +1069,7 @@ export default function Activity() {
     // opened before that settles — refetch() first guarantees the list/
     // membership data this card-building pass joins against is current.
     await partyLists.refetch()
-    await Promise.all([fetchPartyListCards(), fetchMyParties()])
+    await Promise.all([fetchPartyListCards(), fetchMyParties(), fetchMyComparisons()])
   }
 
   async function handleCreateList() {
@@ -1425,17 +1452,9 @@ export default function Activity() {
 
           {tab === 'history' && (
             <div>
-              {/* Above "Compare your vote history" per Aidan's request */}
+              {/* "Compare your vote history" moved to the ?Party! tab's
+                  Compare section (Aidan, 2026-12-09). */}
               <InviteFriendCard />
-              <button
-                onClick={startComparison}
-                style={{ width: '100%', padding: '8px', background: '#2D3DCA', color: 'white', border: 'none', borderRadius: '8px', fontSize: '13px', fontWeight: 700, cursor: 'pointer', fontFamily: 'Merriweather, serif' }}
-              >
-                Compare your vote history with a friend
-              </button>
-              {comparisonLinkError && (
-                <p style={{ fontSize: '12px', color: '#991B1B', marginTop: '6px', marginBottom: 0 }}>{comparisonLinkError}</p>
-              )}
               <div style={{ marginBottom: '1.5rem' }} />
 
               {votes.length === 0 ? (
@@ -1605,10 +1624,11 @@ export default function Activity() {
                 </div>
               )}
 
-              <div style={{ marginBottom: '1.5rem' }}>
-                <div style={{ fontSize: '13px', fontWeight: 700, color: '#1A1A1A', marginBottom: '8px' }}>
-                  Your Lists
-                </div>
+              <PartyTabSection
+                first
+                title="Your Lists"
+                description="Questions you've picked to ask a group. Make a list, then request a party from it."
+              >
 
                 {partyLists.lists.length === 0 ? (
                   <div style={{ textAlign: 'center', padding: '2rem 0', color: '#6B7280', fontSize: '13px', background: '#F9FAFB', borderRadius: '10px', marginBottom: '12px' }}>
@@ -1778,12 +1798,12 @@ export default function Activity() {
                 {listError && (
                   <p style={{ fontSize: '12px', color: '#991B1B', marginTop: '6px', marginBottom: 0 }}>{listError}</p>
                 )}
-              </div>
+              </PartyTabSection>
 
-              <div>
-                <div style={{ fontSize: '13px', fontWeight: 700, color: '#1A1A1A', marginBottom: '8px' }}>
-                  Your Parties
-                </div>
+              <PartyTabSection
+                title="Your Parties"
+                description="Parties you've hosted or joined. Open one to vote or see how the group answered."
+              >
                 {myParties.length === 0 ? (
                   <div style={{ textAlign: 'center', padding: '2rem 0', color: '#6B7280', fontSize: '13px', background: '#F9FAFB', borderRadius: '10px' }}>
                     No parties yet — make a list above, then request one.
@@ -1819,7 +1839,77 @@ export default function Activity() {
                     ))}
                   </div>
                 )}
-              </div>
+              </PartyTabSection>
+
+              <PartyTabSection
+                title="Compare"
+                description="See how your votes line up with one friend's, across every question you've both answered."
+              >
+                <button
+                  onClick={startComparison}
+                  style={{ width: '100%', padding: '8px', background: '#2D3DCA', color: 'white', border: 'none', borderRadius: '8px', fontSize: '13px', fontWeight: 700, cursor: 'pointer', fontFamily: 'Merriweather, serif', marginBottom: '12px' }}
+                >
+                  Compare your vote history with a friend
+                </button>
+                {comparisonLinkError && (
+                  <p style={{ fontSize: '12px', color: '#991B1B', marginTop: '-6px', marginBottom: '12px' }}>{comparisonLinkError}</p>
+                )}
+
+                {myComparisons.length === 0 ? (
+                  <div style={{ textAlign: 'center', padding: '2rem 0', color: '#6B7280', fontSize: '13px', background: '#F9FAFB', borderRadius: '10px' }}>
+                    No comparisons yet. Tap the button above to send one.
+                  </div>
+                ) : (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                    {myComparisons.map(c => {
+                      const waiting = c.status === 'pending'
+                      const name = waiting ? 'Waiting for a friend' : getDisplayName({
+                        display_preference: c.other_display_preference,
+                        anon_name: c.other_anon_name,
+                        first_name: c.other_first_name,
+                        last_initial: c.other_last_initial,
+                      })
+                      return (
+                        <div
+                          key={c.token}
+                          role="button"
+                          tabIndex={0}
+                          onClick={() => {
+                            // A waiting one reopens the share panel, so the link
+                            // can be sent again; an accepted one opens the results.
+                            if (waiting) {
+                              setComparisonLink(`https://senseus.app/compare/${c.token}`)
+                              setComparisonCopyState('idle')
+                            } else {
+                              navigate(`/compare/${c.token}`)
+                            }
+                          }}
+                          onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.click() }}
+                          style={{ background: '#FFFFFF', border: '0.5px solid #E5E7EB', borderRadius: '10px', padding: '12px 14px', cursor: 'pointer' }}
+                        >
+                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
+                            <span style={{ fontSize: '13px', fontWeight: 700, color: waiting ? '#6B7280' : '#1A1A1A' }}>
+                              {name}
+                            </span>
+                            <span style={{
+                              fontSize: '10px', fontWeight: 700, padding: '3px 10px', borderRadius: '20px',
+                              background: waiting ? '#E6F1FB' : '#eef3e0',
+                              color: waiting ? '#0C447C' : '#4d621d',
+                            }}>
+                              {waiting ? 'Waiting' : 'Accepted'}
+                            </span>
+                          </div>
+                          <div style={{ fontSize: '11px', color: '#6B7280' }}>
+                            {waiting
+                              ? `You sent this ${timeAgo(c.created_at)} · link ${timeUntil(c.expires_at)} · tap to share it again`
+                              : `${c.i_sent ? 'You sent this' : 'Sent to you'} ${timeAgo(c.created_at)}`}
+                          </div>
+                        </div>
+                      )
+                    })}
+                  </div>
+                )}
+              </PartyTabSection>
             </div>
           )}
         </div>
