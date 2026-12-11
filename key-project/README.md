@@ -98,49 +98,15 @@ project). From then on, new votes and vote changes record voter_key.
    It should print `{"error":"Unauthorized"}`. (`Service misconfigured`
    means a secret is missing in the key project.)
 
-## Setup, step 3 (convert existing votes)
+## Step 3 (done 2026-12-08)
 
-This fills `voter_key` on every vote and vote change that doesn't have
-one yet. It only adds the new value; `user_id` stays and nothing users
-see changes. Safe to run again (e.g. after votes were cast while the
-sign-in hook was off).
-
-1. Push, then `supabase db push` (migration 118).
-2. **Main project** → Edge Functions → Secrets → add `KEY_LOOKUP_URL` =
-   `https://<KEY_PROJECT_REF>.supabase.co/functions/v1/voter-key-lookup`.
-   (`KEY_SERVICE_SECRET` is already there from step 2.)
-3. Deploy to the **main** project, from the repo root:
-   ```
-   supabase functions deploy backfill-voter-keys --project-ref <MAIN_PROJECT_REF> --no-verify-jwt
-   ```
-4. In PowerShell, load the secret without it showing on screen or in
-   your history (paste `KEY_SERVICE_SECRET` from Bitwarden at the prompt
-   with **Ctrl+Shift+V**; plain Ctrl+V or right-click can cut the paste
-   short at a hidden prompt):
-   ```
-   $s = [Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.InteropServices.Marshal]::SecureStringToBSTR((Read-Host -AsSecureString "Secret")))
-   $s.Length
-   ```
-   The length must be 64. Alternatively, copy it from Bitwarden and run
-   `$s = (Get-Clipboard).Trim()`, then copy something else to clear the
-   clipboard.
-5. **Dry run** (writes nothing; checks the secrets and that the key
-   project agrees with the keys already on your newest votes):
-   ```
-   curl.exe -s -X POST "https://<MAIN_PROJECT_REF>.supabase.co/functions/v1/backfill-voter-keys?dry_run=1" -H "x-key-service-secret: $s"
-   ```
-   Expect `"dry_run": true` and a `before` block with the counts.
-6. **Real run:** the same command without `?dry_run=1`. Expect
-   `"done": true`, and in `after`: `votes_missing_key: 0`,
-   `vote_changes_missing_key: 0`, `voters_with_conflicting_keys: 0`.
-7. Close PowerShell (or run `Remove-Variable s`).
-
-Any time later, the main project's SQL editor can show the same counts:
-`select voter_key_backfill_status();`
-
-If it says **voter_key mismatch**, nothing was written: the hook and the
-lookup function have different `VOTER_KEY_SECRET` values in the key
-project. Stop and check before anything else.
+Existing votes were converted to voter_key with a one-time
+backfill-voter-keys function (1,577 votes, 25 vote changes). Since
+migration 125 votes carry no user_id at all, so that tool and its
+database functions were removed. To remove the deployed copy:
+```
+supabase functions delete backfill-voter-keys --project-ref <MAIN_PROJECT_REF>
+```
 
 ## Keeping it healthy
 

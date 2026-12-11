@@ -137,7 +137,7 @@ export default function Transparency() {
             <li>First name and last initial — display purposes only</li>
             <li>Phone number — stored by our authentication provider (Supabase) solely to enable future logins. Never stored in our application database, never used for marketing, never shared beyond what authentication requires.</li>
             <li>Country of residence (optional) — aggregate geographic analysis</li>
-            <li>Votes — permanent, linked to anonymous internal ID only</li>
+            <li>Votes — permanent, stored under a scrambled voter ID, never your account ID</li>
             <li>Comments and replies — displayed publicly under chosen display name</li>
             <li>Vote change history — timestamps only, for integrity scoring</li>
           </ul>
@@ -284,7 +284,7 @@ export default function Transparency() {
                   </div>
                 )}
                 {p("If we ever receive a government request, we will notify affected users to the extent permitted by law, challenge requests we believe are overbroad or unlawful, and report the number and nature of requests here.")}
-                {p("We note that because phone numbers are not stored after verification, and because votes are linked only to anonymous internal IDs, the data we could produce in response to a legal demand is extremely limited by design.")}
+                {p("We note that our application database holds no phone numbers and does not link votes to accounts: votes are stored under scrambled voter IDs whose key is kept in a separate system. A legal demand reaching both of our systems, or our hosting provider, could still connect votes to accounts, which is why we will challenge overbroad requests and report every one here.")}
               </div>
 
               <div>
