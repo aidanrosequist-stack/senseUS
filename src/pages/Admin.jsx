@@ -78,6 +78,10 @@ export default function Admin() {
   // admin-only RPC so drafts and archived questions are searchable too.
   const [questionSearchQuery, setQuestionSearchQuery] = useState('')
   const [questionSearchResults, setQuestionSearchResults] = useState([])
+  // Bumped by loadQuestions() so an open search re-runs after every admin
+  // change (pull, delete, publish, edit). Before, the search results kept
+  // showing a question after it was deleted or pulled (Aidan, 2026-12-12).
+  const [searchRefreshKey, setSearchRefreshKey] = useState(0)
   const [searchingQuestions, setSearchingQuestions] = useState(false)
   const [loadingData, setLoadingData] = useState(false)
   const [message, setMessage] = useState(null)
@@ -336,6 +340,7 @@ async function toggleRegistration(open) {
 
   async function loadQuestions() {
     setLoadingData(true)
+    setSearchRefreshKey(k => k + 1)
     // Capped at 500 — this was previously unbounded, and it's re-run after
     // nearly every admin mutation (add/publish/delete/edit), so every edit
     // round-tripped and re-rendered the entire growing list. A full switch
@@ -382,7 +387,7 @@ async function toggleRegistration(open) {
       ignore = true
       clearTimeout(timer)
     }
-  }, [questionSearchQuery])
+  }, [questionSearchQuery, searchRefreshKey])
 
   async function loadFlaggedQuestions() {
     setLoadingFlagged(true)
