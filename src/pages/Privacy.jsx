@@ -36,7 +36,7 @@ export default function Privacy() {
           sense<span style={{ color: '#6da627' }}>US</span>
         </h1>
         <h2 style={{ fontSize: '22px', fontWeight: 600, color: '#1A1A1A', margin: '0 0 8px' }}>Privacy Policy</h2>
-        <p style={{ fontSize: '13px', color: '#6B7280', margin: 0 }}>Last updated: December 11, 2026 — Version 1.2</p>
+        <p style={{ fontSize: '13px', color: '#6B7280', margin: 0 }}>Last updated: December 14, 2026 — Version 1.3</p>
       </div>
 
       <div style={{ background: '#E6F1FB', border: '1px solid #0C447C', borderRadius: '8px', padding: '12px 16px', marginBottom: '2rem', fontSize: '13px', color: '#0C447C' }}>
@@ -81,6 +81,7 @@ export default function Privacy() {
               bullets: [
                 'Votes — your responses to questions are kept for as long as your account exists. You can change a vote at any time; changes are logged for integrity purposes. Votes are stored under a scrambled voter ID rather than your name, phone number or account ID, and are never exported in a form tied to you. Deleting your account deletes your votes (see 7.3).',
                 'Comments and replies — if you join a discussion, what you write is shown to other signed-in users under your chosen display name, together with how you voted on that question. Your avatar and bio can be seen with it, so if you comment anonymously, keep them free of anything that identifies you.',
+                'Push notification address — only if you turn on push notifications on a device. Your browser gives us an address at its push service (run by Apple, Google or Mozilla, depending on the device) and two encryption keys for that device. We use them only to send the notifications you have chosen in your notification settings. Each message is encrypted for your device before it leaves our servers, so the push service delivers it without being able to read it. Turning notifications off, signing out on that device, or deleting your account removes this.',
                 'Usage data — standard request timestamps, generated as part of normal server operation. Our own application never records your IP address. The services that host and deliver senseUS (see 5.3) necessarily see it when your device connects to them, and our hosting and database providers keep it in their standard server logs under their own retention policies.',
               ]
             },
@@ -134,6 +135,7 @@ export default function Privacy() {
                 'Vercel — hosting and content delivery.',
                 'Cloudflare — bot protection (Turnstile) on sign-up, log-in and the sponsorship form.',
                 'Resend — email delivery, such as the link to your data export.',
+                'Apple, Google and Mozilla push services — deliver push notifications to devices where you have turned them on. They receive only encrypted messages they cannot read.',
                 'Google Fonts — delivers the fonts this site uses; Google receives your IP address when your browser loads them.',
               ],
               after: 'All service providers are bound by data processing agreements and are prohibited from using your data for their own purposes.'

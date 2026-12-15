@@ -5,6 +5,7 @@ import { supabase } from '../lib/supabase'
 import { useAuth } from '../hooks/useAuth'
 import LoadingSpinner from '../components/ui/LoadingSpinner'
 import Toggle from '../components/ui/Toggle'
+import { getPushState, turnOnPush, turnOffPush } from '../lib/push'
 
 // Each entry: the notification_preferences column it controls, and the
 // user-facing copy for it. Grouped the same way the "final touch"
@@ -21,6 +22,8 @@ const GROUPS = [
       { column: 'push_replies', label: 'Replies to your comments' },
       { column: 'push_comparison_accepted', label: 'Someone accepts your comparison invite' },
       { column: 'push_comment_milestone', label: 'Your comment reaches a reply milestone' },
+      { column: 'push_comment_award', label: 'Your comment receives an award' },
+      { column: 'push_party_activity', label: 'Someone joins your ?Party!, or its results are in' },
     ],
   },
   {
@@ -34,7 +37,7 @@ const GROUPS = [
   {
     title: 'Platform',
     items: [
-      { column: 'push_breaking_news', label: 'Breaking news questions' },
+      { column: 'push_breaking_news', label: 'Breaking news questions and announcements' },
       { column: 'push_sponsored_question', label: 'Sponsored questions' },
       { column: 'push_matching_question', label: 'New questions matching your usual categories' },
     ],
@@ -66,6 +69,58 @@ function Row({ label, children, border = true }) {
       <span style={{ fontSize: '14px', color: '#1A1A1A' }}>{label}</span>
       {children}
     </div>
+  )
+}
+
+// "This device" panel (migration 126). Push is per device: turning it on
+// here doesn't affect your other phones or computers.
+const DEVICE_COPY = {
+  unsupported: "This browser can't receive push notifications. On Android, use Chrome; on iPhone, add senseUS to your Home Screen.",
+  'needs-install': 'On iPhone and iPad, notifications work once senseUS is on your Home Screen: tap the Share button in Safari, choose "Add to Home Screen", then open senseUS from that icon and come back here.',
+  'not-configured': "Push notifications aren't switched on for the site yet. Check back soon.",
+  denied: 'Notifications are blocked for senseUS on this device. To allow them, open your browser or phone settings, find senseUS, and allow notifications. Then come back here.',
+  on: 'Push notifications are on for this device. Choose which ones you get below.',
+  off: "Get notified on this device when something happens, even when senseUS isn't open.",
+}
+
+function ThisDevice() {
+  const [state, setState] = useState(null)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState(null)
+
+  useEffect(() => {
+    let ignore = false
+    getPushState().then(s => { if (!ignore) setState(s) }).catch(() => { if (!ignore) setState('unsupported') })
+    return () => { ignore = true }
+  }, [])
+
+  async function toggle() {
+    setBusy(true)
+    setError(null)
+    try {
+      setState(state === 'on' ? await turnOffPush() : await turnOnPush())
+    } catch (err) {
+      setError(err?.message || 'Something went wrong. Please try again.')
+    }
+    setBusy(false)
+  }
+
+  if (!state) return null
+  const canToggle = state === 'on' || state === 'off'
+
+  return (
+    <Section title="This device">
+      <div style={{ padding: '14px 16px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', marginBottom: '8px' }}>
+          <span style={{ fontSize: '14px', color: '#1A1A1A', fontWeight: 700 }}>Push notifications</span>
+          {canToggle && (
+            <Toggle checked={state === 'on'} onChange={toggle} disabled={busy} label="Push notifications on this device" />
+          )}
+        </div>
+        <div style={{ fontSize: '12px', color: '#6B7280', lineHeight: 1.6 }}>{DEVICE_COPY[state]}</div>
+        {error && <div role="alert" style={{ fontSize: '12px', color: '#991B1B', marginTop: '8px' }}>{error}</div>}
+      </div>
+    </Section>
   )
 }
 
@@ -157,8 +212,10 @@ export default function NotificationSettings() {
         </div>
       )}
 
+      <ThisDevice />
+
       <p style={{ fontSize: '12px', color: '#6B7280', lineHeight: 1.6, marginBottom: '1.5rem' }}>
-        Push notifications aren't available yet — these preferences are saved now so they're ready the moment they launch. Everything here still shows up in your in-app notifications either way.
+        These choices apply to push notifications on every device where you've turned them on. Everything still shows up in your in-app notifications either way.
       </p>
 
       {GROUPS.map(group => (

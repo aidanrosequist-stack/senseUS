@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, useEffect } from 'react'
 import { supabase } from '../lib/supabase'
+import { resyncPush, turnOffPush } from '../lib/push'
 
 // Single shared auth session for the whole app. Previously every
 // component that needed the current user called the useAuth hook
@@ -32,7 +33,21 @@ export function AuthProvider({ children }) {
     return () => subscription.unsubscribe()
   }, [])
 
+  // If push is already on for this device, make sure the server has it
+  // for whoever is signed in now (migration 126). Never prompts.
+  const userId = user?.id
+  useEffect(() => {
+    if (userId) resyncPush()
+  }, [userId])
+
   async function signOut() {
+    // Stop this account's push notifications on this device first, so a
+    // shared device doesn't keep receiving them after sign-out.
+    try {
+      await turnOffPush()
+    } catch {
+      // best-effort; sign out regardless
+    }
     await supabase.auth.signOut()
   }
 

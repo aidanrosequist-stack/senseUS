@@ -96,3 +96,10 @@ verify_jwt = false
 entrypoint = "./functions/party-results/index.ts"
 # Called from the browser; checks the caller's session itself and only
 # answers participants.
+
+[functions.send-push]
+enabled = true
+verify_jwt = false
+entrypoint = "./functions/send-push/index.ts"
+# Called by the notifications trigger and a 5-minute cron (migration 126)
+# with the service role key, which the function checks itself.
