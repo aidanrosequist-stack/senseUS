@@ -17,7 +17,7 @@ function isNativeApp() {
   return Boolean(window.Capacitor?.isNativePlatform?.())
 }
 
-function isInstalled() {
+export function isInstalled() {
   return window.matchMedia?.('(display-mode: standalone)').matches || window.navigator.standalone === true
 }
 
@@ -93,5 +93,39 @@ export async function resyncPush() {
     if (sub) await saveSubscription(sub)
   } catch {
     // best-effort
+  }
+}
+
+// ---- The "turn on notifications" nudge (components/ui/PushNudge.jsx) ----
+// Remembered only in this browser: how many times "Not now" was tapped
+// and when. Asks again a week after each "Not now", at most 3 times.
+const NUDGE_KEY = 'senseus-push-nudge'
+const NUDGE_WAIT_DAYS = 7
+const NUDGE_MAX_DISMISSALS = 3
+
+function readNudge() {
+  try {
+    const v = JSON.parse(window.localStorage.getItem(NUDGE_KEY) || '{}')
+    return { count: Number(v.count) || 0, last: Number(v.last) || 0 }
+  } catch {
+    return { count: 0, last: 0 }
+  }
+}
+
+export function nudgeAllowed() {
+  const { count, last } = readNudge()
+  if (count >= NUDGE_MAX_DISMISSALS) return false
+  return !last || Date.now() - last >= NUDGE_WAIT_DAYS * 24 * 60 * 60 * 1000
+}
+
+export function recordNudgeDismissed({ forever = false } = {}) {
+  const { count } = readNudge()
+  try {
+    window.localStorage.setItem(NUDGE_KEY, JSON.stringify({
+      count: forever ? NUDGE_MAX_DISMISSALS : count + 1,
+      last: Date.now(),
+    }))
+  } catch {
+    // storage unavailable: the nudge may show again next visit, which is fine
   }
 }
