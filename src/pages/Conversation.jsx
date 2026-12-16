@@ -503,6 +503,9 @@ function CommentCard({
             rows={2}
             style={{ width: '100%', border: '1px solid #D1D5DB', borderRadius: '8px', padding: '8px', fontSize: '13px', fontFamily: 'Merriweather, serif', boxSizing: 'border-box', resize: 'none' }}
           />
+          <div style={{ fontSize: '11px', color: '#6B7280', marginTop: '4px', lineHeight: 1.5 }}>
+            Your vote on this question is shown with your reply.
+          </div>
           <div style={{ display: 'flex', gap: '8px', marginTop: '6px' }}>
             <button
               onClick={() => submitComment(replyText, comment.id)}
@@ -1328,6 +1331,11 @@ export default function Conversation() {
               color: canParticipate ? '#1A1A1A' : '#6B7280',
             }}
           />
+          {canParticipate && (
+            <div style={{ fontSize: '11px', color: '#6B7280', marginTop: '6px', lineHeight: 1.5 }}>
+              Your vote on this question is shown with your comment.
+            </div>
+          )}
           {canParticipate && (
             <button
               onClick={() => submitComment(newComment)}

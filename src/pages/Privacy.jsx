@@ -36,7 +36,7 @@ export default function Privacy() {
           sense<span style={{ color: '#6da627' }}>US</span>
         </h1>
         <h2 style={{ fontSize: '22px', fontWeight: 600, color: '#1A1A1A', margin: '0 0 8px' }}>Privacy Policy</h2>
-        <p style={{ fontSize: '13px', color: '#6B7280', margin: 0 }}>Last updated: December 14, 2026 — Version 1.3</p>
+        <p style={{ fontSize: '13px', color: '#6B7280', margin: 0 }}>Last updated: December 16, 2026 — Version 1.4</p>
       </div>
 
       <div style={{ background: '#E6F1FB', border: '1px solid #0C447C', borderRadius: '8px', padding: '12px 16px', marginBottom: '2rem', fontSize: '13px', color: '#0C447C' }}>
@@ -180,7 +180,7 @@ export default function Privacy() {
         },
         {
           title: '8. Security',
-          content: 'We implement industry-standard security measures including encryption in transit (HTTPS/TLS), encryption at rest, and row-level security at the database level, so each person can read only their own votes and profile. Your votes are stored under a scrambled voter ID, not your account ID. The key that produces it is kept in a separate, locked-down system, so our main database on its own (or a copy of it, or someone with access only to it) cannot connect a vote to an account. senseUS can still make that connection when a feature needs it, for example to show you your own votes, run a comparison you\'ve accepted, or delete your account, and so could anyone with full access to both systems, such as someone with legal authority over our hosting provider. We don\'t claim that link is impossible to make, only that it\'s protected from everyone else. If you believe your account has been compromised, contact us at security@senseus.app.'
+          content: 'We implement industry-standard security measures including encryption in transit (HTTPS/TLS), encryption at rest, and row-level security at the database level, so each person can read only their own votes and profile. Your votes are not stored with your account: each vote carries only a scrambled voter ID, and the key that produces it is kept in a separate, locked-down system. That protects against the most direct ways of connecting a vote to a person, but it is not a guarantee. Your profile shows activity totals, such as how many questions you have answered and your voting streak, and someone with a full copy of our main database could try to match those against patterns in the votes. That is why access to the database itself is tightly restricted. senseUS can also make the connection when a feature needs it, for example to show you your own votes, run a comparison you have accepted, or delete your account, and so could anyone with full access to both systems, such as someone with legal authority over our hosting provider. If you comment on a question, your vote on that question is shown with your comment, by design. If you believe your account has been compromised, contact us at security@senseus.app.'
         },
         {
           title: '9. Children\'s Privacy',

@@ -9,7 +9,7 @@
 // tool, now rendered at the top of the Questions tab).
 //
 // SCHEMA — confirmed against live database:
-//   profiles(id, created_at, last_vote_at, streak_days, integrity_weight, country_code, badges)
+//   profiles(id, created_at, last_vote_week, streak_days, integrity_weight, country_code, badges)
 //   votes(id, question_id, user_id, created_at)
 //   integrity_events(id, user_id, event_type, details, reviewed, action_taken, created_at)
 //   comment_awards(id, comment_id, giver_id, award_type, created_at) — migration 105, read here only through get_top_awarded_comments()
@@ -123,28 +123,21 @@ export default function AdminDashboard({ supabase }) {
     try {
       setError(null);
       const since24h = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
-      const since7d = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
       const since30d = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
-      const since365d = new Date(Date.now() - 365 * 24 * 60 * 60 * 1000).toISOString();
 
-      // "Active" is defined purely by profiles.last_vote_at (set on every
-      // cast_vote() call, migrations 055/073) -- there's no login/session
-      // signal anywhere in this schema, and votes are what actually
-      // matter here (Aidan: "I don't care if users just log in"). Each
-      // count below is a plain filtered head-count, same pattern as the
-      // existing newRegistrations/totalVotes24h queries -- not a new RPC,
-      // since these are simple filters, not cross-row aggregation.
-      // idx_profiles_last_vote_at (migration 093) is what keeps the four
-      // last_vote_at queries cheap on every 60s poll.
+      // "Active" means voted (or changed a vote) in the period -- there's no
+      // login/session signal anywhere in this schema, and votes are what
+      // actually matter here (Aidan: "I don't care if users just log in").
+      // Since migration 127 the four active counts come from
+      // admin_active_voter_counts(), which counts distinct scrambled voter
+      // IDs in the votes table; profiles no longer keep the exact time of
+      // anyone's last vote.
       const [
         { count: newRegistrations },
         { count: totalVotes24h },
         { count: totalUsers },
         { count: totalVotesAll },
-        { count: activeToday },
-        { count: activeWeek },
-        { count: activeMonth },
-        { count: activeYear },
+        { data: activeCounts },
         { count: integrityUnreviewed },
         { data: dailyActivity },
         { data: topVotesData },
@@ -155,10 +148,10 @@ export default function AdminDashboard({ supabase }) {
         supabase.from("votes").select("*", { count: "exact", head: true }).gte("created_at", since24h),
         supabase.from("profiles").select("*", { count: "exact", head: true }),
         supabase.from("votes").select("*", { count: "exact", head: true }),
-        supabase.from("profiles").select("*", { count: "exact", head: true }).gte("last_vote_at", since24h),
-        supabase.from("profiles").select("*", { count: "exact", head: true }).gte("last_vote_at", since7d),
-        supabase.from("profiles").select("*", { count: "exact", head: true }).gte("last_vote_at", since30d),
-        supabase.from("profiles").select("*", { count: "exact", head: true }).gte("last_vote_at", since365d),
+        // Migration 127: active voters are counted from the votes table
+        // (distinct scrambled voter IDs), since profiles no longer keep the
+        // exact time of someone's last vote.
+        supabase.rpc("admin_active_voter_counts"),
         supabase.from("integrity_events").select("*", { count: "exact", head: true }).eq("reviewed", false),
         supabase.rpc("get_daily_activity", { p_since: since30d }),
         // Condensed (top 5) snapshots for this dashboard -- the full
@@ -177,10 +170,10 @@ export default function AdminDashboard({ supabase }) {
         totalVotes24h: totalVotes24h || 0,
         totalUsers: totalUsers || 0,
         totalVotesAll: totalVotesAll || 0,
-        activeToday: activeToday || 0,
-        activeWeek: activeWeek || 0,
-        activeMonth: activeMonth || 0,
-        activeYear: activeYear || 0,
+        activeToday: activeCounts?.today || 0,
+        activeWeek: activeCounts?.week || 0,
+        activeMonth: activeCounts?.month || 0,
+        activeYear: activeCounts?.year || 0,
         integrityUnreviewed: integrityUnreviewed || 0,
       });
       setRegistrationSeries((dailyActivity || []).map((d) => ({ date: d.day, count: Number(d.registrations) })));
