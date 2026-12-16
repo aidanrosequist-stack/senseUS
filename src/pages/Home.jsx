@@ -2,6 +2,7 @@ import AnimatedWordmark from '../components/layout/AnimatedWordmark'
 import { Link, Navigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
 import LoadingSpinner from '../components/ui/LoadingSpinner'
+import HomeVideo from '../components/ui/HomeVideo'
 
 export default function Home() {
   const { user, loading } = useAuth()
@@ -96,6 +97,8 @@ export default function Home() {
             </Link>
           </div>
         </div>
+
+        <HomeVideo />
 
         <Link
           to="/register"

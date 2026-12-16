@@ -36,7 +36,7 @@ export default function Privacy() {
           sense<span style={{ color: '#6da627' }}>US</span>
         </h1>
         <h2 style={{ fontSize: '22px', fontWeight: 600, color: '#1A1A1A', margin: '0 0 8px' }}>Privacy Policy</h2>
-        <p style={{ fontSize: '13px', color: '#6B7280', margin: 0 }}>Last updated: December 16, 2026 — Version 1.4</p>
+        <p style={{ fontSize: '13px', color: '#6B7280', margin: 0 }}>Last updated: December 16, 2026 — Version 1.5</p>
       </div>
 
       <div style={{ background: '#E6F1FB', border: '1px solid #0C447C', borderRadius: '8px', padding: '12px 16px', marginBottom: '2rem', fontSize: '13px', color: '#0C447C' }}>
@@ -135,6 +135,7 @@ export default function Privacy() {
                 'Vercel — hosting and content delivery.',
                 'Cloudflare — bot protection (Turnstile) on sign-up, log-in and the sponsorship form.',
                 'Resend — email delivery, such as the link to your data export.',
+                'YouTube (Google) — plays the introduction video on our home page, only if you tap play. Until then nothing is loaded from YouTube. The video uses YouTube privacy-enhanced mode, but once it plays, YouTube may record that view under its own privacy policy.',
                 'Apple, Google and Mozilla push services — deliver push notifications to devices where you have turned them on. They receive only encrypted messages they cannot read.',
                 'Google Fonts — delivers the fonts this site uses; Google receives your IP address when your browser loads them.',
               ],
