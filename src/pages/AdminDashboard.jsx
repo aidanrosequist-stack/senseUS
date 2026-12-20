@@ -318,7 +318,7 @@ export default function AdminDashboard({ supabase }) {
               <XAxis dataKey="date" tick={{ fontSize: 10 }} />
               <YAxis tick={{ fontSize: 10 }} />
               <Tooltip />
-              <Line type="monotone" dataKey="count" stroke="#52B788" strokeWidth={2} dot={false} />
+              <Line type="monotone" dataKey="count" stroke="#6da627" strokeWidth={2} dot={false} />
             </LineChart>
           </ResponsiveContainer>
         </div>

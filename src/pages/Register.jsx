@@ -349,7 +349,7 @@ if (checkingStatus) {
                 // gotcha), rendering real accounts as e.g. "Debman null."
                 // .trim() so a lone space doesn't count as a real last name.
                 disabled={loading || !isOver18 || !dataConsent || (displayPreference !== 'anon' && !firstName) || (displayPreference === 'full' && !lastName.trim()) || !country}
-                style={{ width: '100%', padding: '11px', borderRadius: '8px', background: '#52B788', color: 'white', border: 'none', fontSize: '14px', fontWeight: 500, cursor: 'pointer', opacity: (loading || !isOver18 || !dataConsent || (displayPreference !== 'anon' && !firstName)) ? 0.5 : 1 }}
+                style={{ width: '100%', padding: '11px', borderRadius: '8px', background: '#4d621d', color: 'white', border: 'none', fontSize: '14px', fontWeight: 500, cursor: 'pointer', opacity: (loading || !isOver18 || !dataConsent || (displayPreference !== 'anon' && !firstName)) ? 0.5 : 1 }}
               >
                 {loading ? 'Creating account...' : 'Complete registration'}
               </button>

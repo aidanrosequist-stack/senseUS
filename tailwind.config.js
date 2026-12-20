@@ -10,9 +10,6 @@ export default {
         indigo: {
           brand: '#2D3DCA',
         },
-        green: {
-          brand: '#52B788',
-        },
       },
     },
   },

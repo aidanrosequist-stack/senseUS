@@ -278,7 +278,7 @@ export default function Transparency() {
                       <div key={e.id} style={{ background: '#F9FAFB', border: '0.5px solid #E5E7EB', borderRadius: '8px', padding: '12px' }}>
                         <div style={{ fontSize: '12px', color: '#6B7280', marginBottom: '4px' }}>{new Date(e.occurred_at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</div>
                         <div style={{ fontSize: '13px', color: '#1A1A1A', lineHeight: 1.6, marginBottom: e.resolution ? '6px' : 0 }}>{e.description}</div>
-                        {e.resolution && <div style={{ fontSize: '12px', color: '#52B788', marginTop: '4px' }}>Resolution: {e.resolution}</div>}
+                        {e.resolution && <div style={{ fontSize: '12px', color: '#4d621d', marginTop: '4px' }}>Resolution: {e.resolution}</div>}
                       </div>
                     ))}
                   </div>
@@ -299,7 +299,7 @@ export default function Transparency() {
                       <div key={e.id} style={{ background: '#F9FAFB', border: '0.5px solid #E5E7EB', borderRadius: '8px', padding: '12px' }}>
                         <div style={{ fontSize: '12px', color: '#6B7280', marginBottom: '4px' }}>{new Date(e.occurred_at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</div>
                         <div style={{ fontSize: '13px', color: '#1A1A1A', lineHeight: 1.6, marginBottom: e.resolution ? '6px' : 0 }}>{e.description}</div>
-                        {e.resolution && <div style={{ fontSize: '12px', color: '#52B788', marginTop: '4px' }}>Resolution: {e.resolution}</div>}
+                        {e.resolution && <div style={{ fontSize: '12px', color: '#4d621d', marginTop: '4px' }}>Resolution: {e.resolution}</div>}
                       </div>
                     ))}
                   </div>

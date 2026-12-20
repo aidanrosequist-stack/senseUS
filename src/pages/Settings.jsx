@@ -581,7 +581,7 @@ function maskPhone(phone) {
         {latestExport && (
           <div style={{ padding: '10px 16px 14px' }}>
             {latestExport.status === 'completed' && latestExport.download_url && !exportExpired && (
-              <p style={{ fontSize: '12px', color: '#52B788', margin: 0, lineHeight: 1.6 }}>
+              <p style={{ fontSize: '12px', color: '#4d621d', margin: 0, lineHeight: 1.6 }}>
                 Your export is ready.{' '}
                 <button
                   onClick={() => handleDownloadExport(latestExport.download_url)}

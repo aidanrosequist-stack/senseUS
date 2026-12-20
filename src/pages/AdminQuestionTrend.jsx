@@ -852,7 +852,7 @@ export default function AdminQuestionTrend({ supabase }) {
               disabled={exportLoading || trendSnapshots.length === 0 && trendLoading}
               style={{
                 fontSize: 11, padding: "5px 12px", borderRadius: 6, cursor: exportLoading ? "default" : "pointer",
-                border: "1px solid #52B788", background: exportLoading ? "#eee" : "#52B788", color: exportLoading ? "#999" : "white",
+                border: "1px solid #4d621d", background: exportLoading ? "#eee" : "#4d621d", color: exportLoading ? "#999" : "white",
                 fontWeight: 600,
               }}
             >

@@ -994,7 +994,7 @@ async function toggleRegistration(open) {
 
           <button
             onClick={addArticle}
-            style={{ width: '100%', padding: '11px', background: '#52B788', color: 'white', border: 'none', borderRadius: '8px', fontSize: '14px', fontWeight: 700, cursor: 'pointer', fontFamily: 'Merriweather, serif' }}
+            style={{ width: '100%', padding: '11px', background: '#4d621d', color: 'white', border: 'none', borderRadius: '8px', fontSize: '14px', fontWeight: 700, cursor: 'pointer', fontFamily: 'Merriweather, serif' }}
           >
             Add article
           </button>
