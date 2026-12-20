@@ -281,19 +281,19 @@ export default function ResultsCard({ question, userVote, tally, onJoinConversat
       {/* Head-to-head hero — both percentages ticking live, side by side */}
       <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'flex-start', gap: '2rem', marginBottom: '0.75rem' }}>
         <div>
-          <div style={{ fontSize: '36px', fontWeight: 700, fontFamily: 'Merriweather, serif', color: '#4d6214', lineHeight: 1, fontVariantNumeric: 'tabular-nums' }}>
+          <div style={{ fontSize: '36px', fontWeight: 700, fontFamily: 'Merriweather, serif', color: '#4d621d', lineHeight: 1, fontVariantNumeric: 'tabular-nums' }}>
             {total > 0 ? `${pctYesLive}%` : '—'}
           </div>
-          <div style={{ fontSize: '11px', fontWeight: 500, color: '#4d6214', letterSpacing: '0.04em', textTransform: 'uppercase', marginTop: '2px' }}>
+          <div style={{ fontSize: '11px', fontWeight: 500, color: '#4d621d', letterSpacing: '0.04em', textTransform: 'uppercase', marginTop: '2px' }}>
             yes
           </div>
         </div>
         <div style={{ width: '1px', background: 'rgba(0,0,0,0.1)', alignSelf: 'stretch', marginTop: '4px' }} />
         <div>
-          <div style={{ fontSize: '36px', fontWeight: 700, fontFamily: 'Merriweather, serif', color: '#8a1616', lineHeight: 1, fontVariantNumeric: 'tabular-nums' }}>
+          <div style={{ fontSize: '36px', fontWeight: 700, fontFamily: 'Merriweather, serif', color: '#7a1313', lineHeight: 1, fontVariantNumeric: 'tabular-nums' }}>
             {total > 0 ? `${pctNoLive}%` : '—'}
           </div>
-          <div style={{ fontSize: '11px', fontWeight: 500, color: '#8a1616', letterSpacing: '0.04em', textTransform: 'uppercase', marginTop: '2px' }}>
+          <div style={{ fontSize: '11px', fontWeight: 500, color: '#7a1313', letterSpacing: '0.04em', textTransform: 'uppercase', marginTop: '2px' }}>
             no
           </div>
         </div>
@@ -342,8 +342,8 @@ export default function ResultsCard({ question, userVote, tally, onJoinConversat
             fontVariantNumeric: 'tabular-nums',
           }}
         >
-          <span style={{ color: '#4d6214' }}>{yesDisplayed.toLocaleString()} yes</span>
-          <span style={{ color: '#8a1616' }}>{noDisplayed.toLocaleString()} no</span>
+          <span style={{ color: '#4d621d' }}>{yesDisplayed.toLocaleString()} yes</span>
+          <span style={{ color: '#7a1313' }}>{noDisplayed.toLocaleString()} no</span>
         </div>
       </div>
 

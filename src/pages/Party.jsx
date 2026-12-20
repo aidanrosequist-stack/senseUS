@@ -428,7 +428,7 @@ export default function Party() {
           </p>
 
           {preview.status !== 'open' ? (
-            <p style={{ fontSize: '13px', color: '#991B1B' }}>
+            <p style={{ fontSize: '13px', color: '#7A1313' }}>
               This party is {preview.status} and can no longer be joined.
             </p>
           ) : (
@@ -441,7 +441,7 @@ export default function Party() {
             </button>
           )}
           {joinError && (
-            <p style={{ fontSize: '12px', color: '#991B1B', marginTop: '10px' }}>{joinError}</p>
+            <p style={{ fontSize: '12px', color: '#7A1313', marginTop: '10px' }}>{joinError}</p>
           )}
         </div>
       </div>
@@ -499,7 +499,7 @@ export default function Party() {
           </div>
 
           {voteError && (
-            <p style={{ fontSize: '12px', color: '#991B1B', marginBottom: '10px' }}>{voteError}</p>
+            <p style={{ fontSize: '12px', color: '#7A1313', marginBottom: '10px' }}>{voteError}</p>
           )}
 
           <button

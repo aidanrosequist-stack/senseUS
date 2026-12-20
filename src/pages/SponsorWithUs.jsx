@@ -243,7 +243,7 @@ export default function SponsorWithUs() {
 
       <Section title="Live reach">
         {countsError && (
-          <p style={{ fontSize: '13px', color: '#B91C1C' }}>Couldn't load live counts right now ({countsError}).</p>
+          <p style={{ fontSize: '13px', color: '#7A1313' }}>Couldn't load live counts right now ({countsError}).</p>
         )}
         {!countsError && !counts && (
           <p style={{ fontSize: '13px', color: '#6B7280' }}>Loading live counts…</p>
@@ -446,7 +446,7 @@ export default function SponsorWithUs() {
               />
             )}
             {submitError && (
-              <p style={{ fontSize: '13px', color: '#B91C1C', marginBottom: '10px' }}>{submitError}</p>
+              <p style={{ fontSize: '13px', color: '#7A1313', marginBottom: '10px' }}>{submitError}</p>
             )}
             <button
               type="submit"

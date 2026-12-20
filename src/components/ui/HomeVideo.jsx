@@ -45,7 +45,7 @@ export default function HomeVideo() {
               border: 0,
               padding: '1rem',
               cursor: 'pointer',
-              background: 'linear-gradient(160deg, #2D3DCA 0%, #1B2580 100%)',
+              background: 'linear-gradient(160deg, #2D3DCA 0%, #1a2480 100%)',
               color: 'white',
               display: 'flex',
               flexDirection: 'column',

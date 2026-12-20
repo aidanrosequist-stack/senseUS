@@ -97,7 +97,7 @@ export default function PushNudge() {
         <div style={{ fontSize: '12px', color: '#6B7280', lineHeight: 1.45 }}>
           Know when your ?Party! fills up, a friend compares with you, or a breaking question drops. Choose which ones in Settings.
         </div>
-        {error && <div role="alert" style={{ fontSize: '12px', color: '#991B1B', marginTop: '4px' }}>{error}</div>}
+        {error && <div role="alert" style={{ fontSize: '12px', color: '#7A1313', marginTop: '4px' }}>{error}</div>}
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', flexShrink: 0 }}>
         <button

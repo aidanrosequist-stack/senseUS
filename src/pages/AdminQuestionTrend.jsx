@@ -672,8 +672,8 @@ export default function AdminQuestionTrend({ supabase }) {
   }
 
   return (
-    <div style={{ background: "#fff", borderRadius: 8, padding: 20, border: "1px solid #eee", marginBottom: 24 }}>
-      <div style={{ fontSize: 13, color: "#888", marginBottom: 12 }}>Question Trend</div>
+    <div style={{ background: "#fff", borderRadius: 8, padding: 20, border: "1px solid #E5E7EB", marginBottom: 24 }}>
+      <div style={{ fontSize: 13, color: "#6B7280", marginBottom: 12 }}>Question Trend</div>
 
       <div style={{ position: "relative", marginBottom: 16 }}>
         <input
@@ -685,7 +685,7 @@ export default function AdminQuestionTrend({ supabase }) {
             width: "100%",
             padding: "8px 12px",
             fontSize: 13,
-            border: "1px solid #ddd",
+            border: "1px solid #D1D5DB",
             borderRadius: 6,
             boxSizing: "border-box",
             fontFamily: "Merriweather, Georgia, serif",
@@ -699,7 +699,7 @@ export default function AdminQuestionTrend({ supabase }) {
               left: 0,
               right: 0,
               background: "#fff",
-              border: "1px solid #ddd",
+              border: "1px solid #D1D5DB",
               borderRadius: 6,
               boxShadow: "0 4px 12px rgba(0,0,0,0.08)",
               zIndex: 5,
@@ -708,7 +708,7 @@ export default function AdminQuestionTrend({ supabase }) {
             }}
           >
             {trendSearching ? (
-              <div style={{ padding: "8px 12px", fontSize: 12, color: "#999" }}>Searching…</div>
+              <div style={{ padding: "8px 12px", fontSize: 12, color: "#9CA3AF" }}>Searching…</div>
             ) : (
               trendResults.map((q) => (
                 <div
@@ -718,12 +718,12 @@ export default function AdminQuestionTrend({ supabase }) {
                     padding: "8px 12px",
                     fontSize: 13,
                     cursor: "pointer",
-                    borderBottom: "1px solid #f5f5f5",
+                    borderBottom: "1px solid #F3F4F6",
                   }}
                   onMouseDown={(e) => e.preventDefault()}
                 >
                   {q.text}
-                  {q.domain && <span style={{ color: "#999", fontSize: 11 }}> — {q.domain}</span>}
+                  {q.domain && <span style={{ color: "#9CA3AF", fontSize: 11 }}> — {q.domain}</span>}
                 </div>
               ))
             )}
@@ -732,7 +732,7 @@ export default function AdminQuestionTrend({ supabase }) {
       </div>
 
       {!trendQuestion && (
-        <div style={{ color: "#999", fontSize: 13 }}>Search for a question above to see its vote trend.</div>
+        <div style={{ color: "#9CA3AF", fontSize: 13 }}>Search for a question above to see its vote trend.</div>
       )}
 
       {trendQuestion && (
@@ -809,12 +809,12 @@ export default function AdminQuestionTrend({ supabase }) {
               picker scopes the daily-history rows/chart and the vote/
               comment totals (as-of the range's end) to a window instead
               of always exporting the question's full lifetime. */}
-          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, marginBottom: 16, paddingTop: 12, borderTop: "1px solid #f5f5f5" }}>
-            <span style={{ fontSize: 12, color: "#888" }}>Export this question:</span>
+          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, marginBottom: 16, paddingTop: 12, borderTop: "1px solid #F3F4F6" }}>
+            <span style={{ fontSize: 12, color: "#6B7280" }}>Export this question:</span>
             <select
               value={exportFormat}
               onChange={(e) => setExportFormat(e.target.value)}
-              style={{ fontSize: 12, padding: "4px 8px", borderRadius: 6, border: "1px solid #ddd" }}
+              style={{ fontSize: 12, padding: "4px 8px", borderRadius: 6, border: "1px solid #D1D5DB" }}
             >
               <option value="xlsx">Spreadsheet (.xlsx)</option>
               <option value="pdf">PDF report</option>
@@ -822,7 +822,7 @@ export default function AdminQuestionTrend({ supabase }) {
             <select
               value={exportRangePreset}
               onChange={(e) => setExportRangePreset(e.target.value)}
-              style={{ fontSize: 12, padding: "4px 8px", borderRadius: 6, border: "1px solid #ddd" }}
+              style={{ fontSize: 12, padding: "4px 8px", borderRadius: 6, border: "1px solid #D1D5DB" }}
             >
               <option value="all">All time</option>
               <option value="7d">Last week</option>
@@ -836,14 +836,14 @@ export default function AdminQuestionTrend({ supabase }) {
                   type="date"
                   value={exportCustomStart}
                   onChange={(e) => setExportCustomStart(e.target.value)}
-                  style={{ fontSize: 12, padding: "3px 6px", borderRadius: 6, border: "1px solid #ddd" }}
+                  style={{ fontSize: 12, padding: "3px 6px", borderRadius: 6, border: "1px solid #D1D5DB" }}
                 />
-                <span style={{ fontSize: 12, color: "#888" }}>to</span>
+                <span style={{ fontSize: 12, color: "#6B7280" }}>to</span>
                 <input
                   type="date"
                   value={exportCustomEnd}
                   onChange={(e) => setExportCustomEnd(e.target.value)}
-                  style={{ fontSize: 12, padding: "3px 6px", borderRadius: 6, border: "1px solid #ddd" }}
+                  style={{ fontSize: 12, padding: "3px 6px", borderRadius: 6, border: "1px solid #D1D5DB" }}
                 />
               </>
             )}
@@ -852,7 +852,7 @@ export default function AdminQuestionTrend({ supabase }) {
               disabled={exportLoading || trendSnapshots.length === 0 && trendLoading}
               style={{
                 fontSize: 11, padding: "5px 12px", borderRadius: 6, cursor: exportLoading ? "default" : "pointer",
-                border: "1px solid #4d621d", background: exportLoading ? "#eee" : "#4d621d", color: exportLoading ? "#999" : "white",
+                border: "1px solid #4d621d", background: exportLoading ? "#E5E7EB" : "#4d621d", color: exportLoading ? "#9CA3AF" : "white",
                 fontWeight: 600,
               }}
             >
@@ -861,15 +861,15 @@ export default function AdminQuestionTrend({ supabase }) {
           </div>
 
           {trendLoading ? (
-            <div style={{ color: "#999", fontSize: 13 }}>Loading history…</div>
+            <div style={{ color: "#9CA3AF", fontSize: 13 }}>Loading history…</div>
           ) : trendError ? (
             <div style={{ color: "#c21f1f", fontSize: 13 }}>{trendError}</div>
           ) : trendSnapshots.length === 0 ? (
-            <div style={{ color: "#999", fontSize: 13 }}>No snapshot history yet for this question.</div>
+            <div style={{ color: "#9CA3AF", fontSize: 13 }}>No snapshot history yet for this question.</div>
           ) : (
             <ResponsiveContainer width="100%" height={280}>
               <LineChart data={trendSnapshots}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#eee" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
                 <XAxis dataKey="date" tick={{ fontSize: 10 }} />
                 {trendUnit === "pct" ? (
                   <YAxis tick={{ fontSize: 10 }} unit="%" domain={[0, 100]} />

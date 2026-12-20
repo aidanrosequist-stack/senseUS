@@ -140,7 +140,7 @@ function QuestionThumbnail({ question, userVote, onClick, onLongPress, pinned, o
         </div>
         {timeLeft && (
           <div style={{
-            fontSize: '9px', fontWeight: 500, color: '#856404',
+            fontSize: '9px', fontWeight: 500, color: '#7A6B0E',
             marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '3px',
           }}>
             <span aria-hidden="true">⏱️</span> {timeLeft}

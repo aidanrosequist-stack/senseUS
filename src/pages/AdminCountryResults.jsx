@@ -14,8 +14,8 @@
 import { useEffect, useState } from "react";
 import { EXPORT_MIN_GROUP, VERIFIED_EXPLANATION, countryLabel, fetchCountryResults, rowFigures } from "../lib/countryResults";
 
-const cell = { padding: "6px 8px", borderBottom: "1px solid #f0f0f0", fontSize: 12, textAlign: "right", whiteSpace: "nowrap" };
-const headCell = { ...cell, color: "#666", fontWeight: 600, borderBottom: "1px solid #ddd" };
+const cell = { padding: "6px 8px", borderBottom: "1px solid #F3F4F6", fontSize: 12, textAlign: "right", whiteSpace: "nowrap" };
+const headCell = { ...cell, color: "#4B5563", fontWeight: 600, borderBottom: "1px solid #D1D5DB" };
 
 export default function AdminCountryResults({ supabase, question }) {
   const [rows, setRows] = useState([]);
@@ -63,16 +63,16 @@ export default function AdminCountryResults({ supabase, question }) {
           {toggle(true, "Verified only")}
         </div>
       </div>
-      <div style={{ fontSize: 11, color: "#888", marginBottom: 10 }}>
+      <div style={{ fontSize: 11, color: "#6B7280", marginBottom: 10 }}>
         {totalVerified.toLocaleString()} of {totalAll.toLocaleString()} respondents verified. {VERIFIED_EXPLANATION}
       </div>
 
       {loading ? (
-        <div style={{ color: "#999", fontSize: 13 }}>Loading…</div>
+        <div style={{ color: "#9CA3AF", fontSize: 13 }}>Loading…</div>
       ) : error ? (
         <div style={{ color: "#c21f1f", fontSize: 13 }}>Couldn't load country results: {error}</div>
       ) : shown.length === 0 ? (
-        <div style={{ color: "#999", fontSize: 13 }}>
+        <div style={{ color: "#9CA3AF", fontSize: 13 }}>
           {verifiedOnly ? "No verified respondents yet." : "No votes yet."}
         </div>
       ) : (
@@ -109,7 +109,7 @@ export default function AdminCountryResults({ supabase, question }) {
           </table>
         </div>
       )}
-      <div style={{ fontSize: 10, color: "#aaa", marginTop: 6 }}>
+      <div style={{ fontSize: 10, color: "#9CA3AF", marginTop: 6 }}>
         Yes side = yes + leaning yes, as a share of all four stances, integrity-weighted (same formula as the results card).
         Full detail here is for admins only: exports combine countries with fewer than {EXPORT_MIN_GROUP} respondents into "Other countries".
       </div>

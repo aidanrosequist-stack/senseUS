@@ -619,8 +619,8 @@ useEffect(() => {
                 fontWeight: 500,
                 padding: '3px 10px',
                 borderRadius: '20px',
-                background: '#FFF3CD',
-                color: '#856404',
+                background: '#FAF6D0',
+                color: '#7A6B0E',
               }}
             >
               Sponsored

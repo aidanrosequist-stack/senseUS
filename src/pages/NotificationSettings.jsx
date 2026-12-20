@@ -118,7 +118,7 @@ function ThisDevice() {
           )}
         </div>
         <div style={{ fontSize: '12px', color: '#6B7280', lineHeight: 1.6 }}>{DEVICE_COPY[state]}</div>
-        {error && <div role="alert" style={{ fontSize: '12px', color: '#991B1B', marginTop: '8px' }}>{error}</div>}
+        {error && <div role="alert" style={{ fontSize: '12px', color: '#7A1313', marginTop: '8px' }}>{error}</div>}
       </div>
     </Section>
   )

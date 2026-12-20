@@ -315,7 +315,7 @@ export default function AdminLogs({ supabase }) {
   }
 
   if (loading) {
-    return <div style={{ padding: 32, color: "#888" }}>Loading logs…</div>;
+    return <div style={{ padding: 32, color: "#6B7280" }}>Loading logs…</div>;
   }
 
   if (error) {
@@ -327,9 +327,9 @@ export default function AdminLogs({ supabase }) {
       <h2 style={{ marginBottom: 16, color: "#1a1a1a" }}>Logs</h2>
 
       {/* Anomaly log */}
-      <div style={{ background: "#fff", borderRadius: 8, padding: 20, border: "1px solid #eee", marginBottom: 32 }}>
+      <div style={{ background: "#fff", borderRadius: 8, padding: 20, border: "1px solid #E5E7EB", marginBottom: 32 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
-          <div style={{ fontSize: 13, color: "#888" }}>Anomaly Log (most recent 25)</div>
+          <div style={{ fontSize: 13, color: "#6B7280" }}>Anomaly Log (most recent 25)</div>
           {anomalies.some((a) => a.resolved) && (
             <button
               onClick={clearResolvedAnomalies}
@@ -340,11 +340,11 @@ export default function AdminLogs({ supabase }) {
           )}
         </div>
         {anomalies.length === 0 ? (
-          <div style={{ color: "#999", fontSize: 13 }}>No anomalies logged.</div>
+          <div style={{ color: "#9CA3AF", fontSize: 13 }}>No anomalies logged.</div>
         ) : (
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
             <thead>
-              <tr style={{ textAlign: "left", color: "#888", borderBottom: "1px solid #eee" }}>
+              <tr style={{ textAlign: "left", color: "#6B7280", borderBottom: "1px solid #E5E7EB" }}>
                 <th style={{ padding: "6px 8px" }}>Type</th>
                 <th style={{ padding: "6px 8px" }}>Details</th>
                 <th style={{ padding: "6px 8px" }}>Severity</th>
@@ -355,17 +355,17 @@ export default function AdminLogs({ supabase }) {
             </thead>
             <tbody>
               {anomalies.map((a) => (
-                <tr key={a.id} style={{ borderBottom: "1px solid #f5f5f5" }}>
+                <tr key={a.id} style={{ borderBottom: "1px solid #F3F4F6" }}>
                   <td style={{ padding: "6px 8px" }}>{ALERT_LABELS[a.alert_type] || a.alert_type}</td>
-                  <td style={{ padding: "6px 8px", maxWidth: 280, wordBreak: "break-word", color: "#444" }}>
+                  <td style={{ padding: "6px 8px", maxWidth: 280, wordBreak: "break-word", color: "#374151" }}>
                     {summarizeAnomalyDetails(a.alert_type, a.details)}
                   </td>
                   <td style={{ padding: "6px 8px" }}>
-                    <span style={{ color: SEVERITY_COLORS[a.severity] || "#666", fontWeight: 600 }}>
+                    <span style={{ color: SEVERITY_COLORS[a.severity] || "#4B5563", fontWeight: 600 }}>
                       {a.severity}
                     </span>
                   </td>
-                  <td style={{ padding: "6px 8px", color: "#666" }}>
+                  <td style={{ padding: "6px 8px", color: "#4B5563" }}>
                     {new Date(a.triggered_at).toLocaleString()}
                   </td>
                   <td style={{ padding: "6px 8px" }}>
@@ -382,7 +382,7 @@ export default function AdminLogs({ supabase }) {
                     <button
                       onClick={() => deleteAnomaly(a.id)}
                       title="Delete this entry"
-                      style={{ fontSize: "11px", padding: "3px 8px", borderRadius: "6px", border: "1px solid #999", background: "white", color: "#999", cursor: "pointer" }}
+                      style={{ fontSize: "11px", padding: "3px 8px", borderRadius: "6px", border: "1px solid #9CA3AF", background: "white", color: "#9CA3AF", cursor: "pointer" }}
                     >
                       Delete
                     </button>
@@ -399,14 +399,14 @@ export default function AdminLogs({ supabase }) {
           config-level ("RLS just got disabled"), integrity_events is
           per-user fraud signals ("this account's voting pattern looks
           off"), each with its own review workflow. */}
-      <div style={{ background: "#fff", borderRadius: 8, padding: 20, border: "1px solid #eee", marginBottom: 32 }}>
-        <div style={{ fontSize: 13, color: "#888", marginBottom: 12 }}>Integrity Events (most recent 25)</div>
+      <div style={{ background: "#fff", borderRadius: 8, padding: 20, border: "1px solid #E5E7EB", marginBottom: 32 }}>
+        <div style={{ fontSize: 13, color: "#6B7280", marginBottom: 12 }}>Integrity Events (most recent 25)</div>
         {integrityEvents.length === 0 ? (
-          <div style={{ color: "#999", fontSize: 13 }}>No integrity events logged.</div>
+          <div style={{ color: "#9CA3AF", fontSize: 13 }}>No integrity events logged.</div>
         ) : (
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
             <thead>
-              <tr style={{ textAlign: "left", color: "#888", borderBottom: "1px solid #eee" }}>
+              <tr style={{ textAlign: "left", color: "#6B7280", borderBottom: "1px solid #E5E7EB" }}>
                 <th style={{ padding: "6px 8px" }}>User</th>
                 <th style={{ padding: "6px 8px" }}>Signal</th>
                 <th style={{ padding: "6px 8px" }}>Details</th>
@@ -417,14 +417,14 @@ export default function AdminLogs({ supabase }) {
             </thead>
             <tbody>
               {integrityEvents.map((e) => (
-                <tr key={e.id} style={{ borderBottom: "1px solid #f5f5f5" }}>
+                <tr key={e.id} style={{ borderBottom: "1px solid #F3F4F6" }}>
                   <td style={{ padding: "6px 8px" }}>{integrityEventSubjectName(e.profiles)}</td>
                   <td style={{ padding: "6px 8px" }}>{INTEGRITY_EVENT_LABELS[e.event_type] || e.event_type}</td>
-                  <td style={{ padding: "6px 8px", maxWidth: 280, wordBreak: "break-word", color: "#444" }}>
+                  <td style={{ padding: "6px 8px", maxWidth: 280, wordBreak: "break-word", color: "#374151" }}>
                     {summarizeIntegrityDetails(e.event_type, e.details)}
                   </td>
-                  <td style={{ padding: "6px 8px", color: "#666" }}>{e.action_taken || "—"}</td>
-                  <td style={{ padding: "6px 8px", color: "#666" }}>
+                  <td style={{ padding: "6px 8px", color: "#4B5563" }}>{e.action_taken || "—"}</td>
+                  <td style={{ padding: "6px 8px", color: "#4B5563" }}>
                     {new Date(e.created_at).toLocaleString()}
                   </td>
                   <td style={{ padding: "6px 8px" }}>
@@ -445,11 +445,11 @@ export default function AdminLogs({ supabase }) {
       </div>
 
       {/* Question engagement table */}
-      <div style={{ background: "#fff", borderRadius: 8, padding: 20, border: "1px solid #eee" }}>
-        <div style={{ fontSize: 13, color: "#888", marginBottom: 12 }}>Question Engagement</div>
+      <div style={{ background: "#fff", borderRadius: 8, padding: 20, border: "1px solid #E5E7EB" }}>
+        <div style={{ fontSize: 13, color: "#6B7280", marginBottom: 12 }}>Question Engagement</div>
         <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
           <thead>
-            <tr style={{ textAlign: "left", color: "#888", borderBottom: "1px solid #eee" }}>
+            <tr style={{ textAlign: "left", color: "#6B7280", borderBottom: "1px solid #E5E7EB" }}>
               <th style={{ padding: "6px 8px", cursor: "pointer" }} onClick={() => toggleSort("text")}>
                 Question
               </th>
@@ -466,10 +466,10 @@ export default function AdminLogs({ supabase }) {
             {sortedQuestions()
               .slice(0, 20)
               .map((q) => (
-                <tr key={q.id} style={{ borderBottom: "1px solid #f5f5f5" }}>
+                <tr key={q.id} style={{ borderBottom: "1px solid #F3F4F6" }}>
                   <td style={{ padding: "6px 8px", maxWidth: 320 }}>{q.text}</td>
                   <td style={{ padding: "6px 8px" }}>{q.voteCount}</td>
-                  <td style={{ padding: "6px 8px", color: "#666" }}>
+                  <td style={{ padding: "6px 8px", color: "#4B5563" }}>
                     {new Date(q.created_at).toLocaleDateString()}
                   </td>
                   <td style={{ padding: "6px 8px" }}>
@@ -488,16 +488,16 @@ export default function AdminLogs({ supabase }) {
           here (unlike sortedQuestions()/toggleSort() above) —
           mostCommentedQuestions is already exactly what the RPC ranked,
           in that order. */}
-      <div style={{ background: "#fff", borderRadius: 8, padding: 20, border: "1px solid #eee", marginTop: 32 }}>
-        <div style={{ fontSize: 13, color: "#888", marginBottom: 12 }}>
+      <div style={{ background: "#fff", borderRadius: 8, padding: 20, border: "1px solid #E5E7EB", marginTop: 32 }}>
+        <div style={{ fontSize: 13, color: "#6B7280", marginBottom: 12 }}>
           Most Commented Questions (top {MOST_COMMENTED_LIMIT})
         </div>
         {mostCommentedQuestions.length === 0 ? (
-          <div style={{ color: "#999", fontSize: 13 }}>No comments yet.</div>
+          <div style={{ color: "#9CA3AF", fontSize: 13 }}>No comments yet.</div>
         ) : (
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
             <thead>
-              <tr style={{ textAlign: "left", color: "#888", borderBottom: "1px solid #eee" }}>
+              <tr style={{ textAlign: "left", color: "#6B7280", borderBottom: "1px solid #E5E7EB" }}>
                 <th style={{ padding: "6px 8px" }}>Question</th>
                 <th style={{ padding: "6px 8px" }}>Comments</th>
                 <th style={{ padding: "6px 8px" }}>Created</th>
@@ -506,10 +506,10 @@ export default function AdminLogs({ supabase }) {
             </thead>
             <tbody>
               {mostCommentedQuestions.map((q) => (
-                <tr key={q.id} style={{ borderBottom: "1px solid #f5f5f5" }}>
+                <tr key={q.id} style={{ borderBottom: "1px solid #F3F4F6" }}>
                   <td style={{ padding: "6px 8px", maxWidth: 320 }}>{q.text}</td>
                   <td style={{ padding: "6px 8px" }}>{q.commentCount}</td>
-                  <td style={{ padding: "6px 8px", color: "#666" }}>
+                  <td style={{ padding: "6px 8px", color: "#4B5563" }}>
                     {new Date(q.created_at).toLocaleDateString()}
                   </td>
                   <td style={{ padding: "6px 8px" }}>

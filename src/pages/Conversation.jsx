@@ -122,8 +122,8 @@ function VoteBreakdownBar({ tally }) {
           marginTop: '4px',
         }}
       >
-        <span style={{ color: '#4d6214' }}>{pctYes}% yes</span>
-        <span style={{ color: '#8a1616' }}>{pctNo}% no</span>
+        <span style={{ color: '#4d621d' }}>{pctYes}% yes</span>
+        <span style={{ color: '#7a1313' }}>{pctNo}% no</span>
       </div>
       <div style={{ fontSize: '11px', color: '#6B7280', marginTop: '6px' }}>
         {total.toLocaleString()} verified humans answered

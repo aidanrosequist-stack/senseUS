@@ -1289,7 +1289,7 @@ async function toggleRegistration(open) {
               {sponsoredQueue.map(row => {
                 const statusLabels = {
                   eligible: { text: 'Ready to activate', color: '#4d621d', bg: '#eef3e0' },
-                  in_cooldown: { text: 'Sponsor in cooldown', color: '#856404', bg: '#FFF3CD' },
+                  in_cooldown: { text: 'Sponsor in cooldown', color: '#7A6B0E', bg: '#FAF6D0' },
                   slots_full: { text: 'Political slots full', color: '#7a1313', bg: '#f9d8d8' },
                   already_has_live_slot: { text: 'Sponsor already live', color: '#7a1313', bg: '#f9d8d8' },
                   live: { text: 'Live', color: '#4d621d', bg: '#eef3e0' },
@@ -1347,7 +1347,7 @@ async function toggleRegistration(open) {
                             <>
                               <button
                                 onClick={() => rejectSponsorship(row.id, 'doesnt_fit')}
-                                style={{ padding: '6px 14px', background: 'white', color: '#856404', border: '1px solid #D1D5DB', borderRadius: '6px', fontSize: '12px', fontWeight: 700, cursor: 'pointer', fontFamily: 'Merriweather, serif' }}
+                                style={{ padding: '6px 14px', background: 'white', color: '#7A6B0E', border: '1px solid #D1D5DB', borderRadius: '6px', fontSize: '12px', fontWeight: 700, cursor: 'pointer', fontFamily: 'Merriweather, serif' }}
                               >
                                 Reject — doesn't fit (refund)
                               </button>
@@ -1383,7 +1383,7 @@ async function toggleRegistration(open) {
               {sponsorshipInquiries.map(inq => {
                 const statusLabels = {
                   new: { text: 'New', color: '#0C447C', bg: '#E6F1FB' },
-                  contacted: { text: 'Contacted', color: '#856404', bg: '#FFF3CD' },
+                  contacted: { text: 'Contacted', color: '#7A6B0E', bg: '#FAF6D0' },
                   archived: { text: 'Archived', color: '#6B7280', bg: '#F3F4F6' },
                 }
                 const label = statusLabels[inq.status] || statusLabels.new

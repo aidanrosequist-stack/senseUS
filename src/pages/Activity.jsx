@@ -1764,7 +1764,7 @@ export default function Activity() {
                                 {creatingParty ? 'Creating your party…' : 'Request a ?Party!'}
                               </button>
                               {partyCreateError && (
-                                <p style={{ fontSize: '12px', color: '#991B1B', marginTop: '6px', marginBottom: 0 }}>{partyCreateError}</p>
+                                <p style={{ fontSize: '12px', color: '#7A1313', marginTop: '6px', marginBottom: 0 }}>{partyCreateError}</p>
                               )}
                             </div>
                           )}
@@ -1796,7 +1796,7 @@ export default function Activity() {
                   </button>
                 </div>
                 {listError && (
-                  <p style={{ fontSize: '12px', color: '#991B1B', marginTop: '6px', marginBottom: 0 }}>{listError}</p>
+                  <p style={{ fontSize: '12px', color: '#7A1313', marginTop: '6px', marginBottom: 0 }}>{listError}</p>
                 )}
               </PartyTabSection>
 
@@ -1852,7 +1852,7 @@ export default function Activity() {
                   Compare your vote history with a friend
                 </button>
                 {comparisonLinkError && (
-                  <p style={{ fontSize: '12px', color: '#991B1B', marginTop: '-6px', marginBottom: '12px' }}>{comparisonLinkError}</p>
+                  <p style={{ fontSize: '12px', color: '#7A1313', marginTop: '-6px', marginBottom: '12px' }}>{comparisonLinkError}</p>
                 )}
 
                 {myComparisons.length === 0 ? (
@@ -1979,7 +1979,7 @@ export default function Activity() {
               {comparisonLink}
             </div>
             {comparisonCopyState === 'manual' && (
-              <p style={{ fontSize: '12px', color: '#991B1B', marginBottom: '0.75rem' }}>
+              <p style={{ fontSize: '12px', color: '#7A1313', marginBottom: '0.75rem' }}>
                 Couldn't copy automatically — select the link above and copy it manually.
               </p>
             )}

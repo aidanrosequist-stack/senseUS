@@ -177,7 +177,7 @@ export default function PartyListPicker({ questionId, lists, listQuestionIds, on
         )}
 
         {error && (
-          <p style={{ fontSize: '12px', color: '#991B1B', marginTop: '10px', marginBottom: 0 }}>{error}</p>
+          <p style={{ fontSize: '12px', color: '#7A1313', marginTop: '10px', marginBottom: 0 }}>{error}</p>
         )}
 
         {/* Per Aidan's testing feedback (2026-11-02): this button was

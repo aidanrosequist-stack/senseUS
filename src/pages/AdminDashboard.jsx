@@ -51,8 +51,8 @@ function truncate(text, max = 90) {
 
 function StatCard({ label, value }) {
   return (
-    <div style={{ background: "#fff", borderRadius: 8, padding: "16px 20px", border: "1px solid #eee", height: "100%", boxSizing: "border-box" }}>
-      <div style={{ fontSize: 12, color: "#888", marginBottom: 4 }}>{label}</div>
+    <div style={{ background: "#fff", borderRadius: 8, padding: "16px 20px", border: "1px solid #E5E7EB", height: "100%", boxSizing: "border-box" }}>
+      <div style={{ fontSize: 12, color: "#6B7280", marginBottom: 4 }}>{label}</div>
       <div style={{ fontSize: 24, fontWeight: 700, color: "#1a1a1a" }}>{value}</div>
     </div>
   );
@@ -225,7 +225,7 @@ export default function AdminDashboard({ supabase }) {
   }
 
   if (loading) {
-    return <div style={{ padding: 32, color: "#888" }}>Loading dashboard…</div>;
+    return <div style={{ padding: 32, color: "#6B7280" }}>Loading dashboard…</div>;
   }
   if (error) {
     return <div style={{ padding: 32, color: "#c21f1f" }}>{error}</div>;
@@ -249,7 +249,7 @@ export default function AdminDashboard({ supabase }) {
   return (
     <div style={{ padding: 24, fontFamily: "Merriweather, Georgia, serif" }}>
       <h2 style={{ marginBottom: 4, color: "#1a1a1a" }}>Dashboard</h2>
-      <div style={{ fontSize: 12, color: "#999", marginBottom: 16 }}>
+      <div style={{ fontSize: 12, color: "#9CA3AF", marginBottom: 16 }}>
         Drag a card by its handle to reorder — saved on this device only.
       </div>
 
@@ -281,7 +281,7 @@ export default function AdminDashboard({ supabase }) {
                   top: 6,
                   right: 8,
                   fontSize: 12,
-                  color: "#ccc",
+                  color: "#D1D5DB",
                   cursor: "grab",
                   userSelect: "none",
                   lineHeight: 1,
@@ -297,11 +297,11 @@ export default function AdminDashboard({ supabase }) {
 
       {/* Charts */}
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24, marginBottom: 32 }}>
-        <div style={{ background: "#fff", borderRadius: 8, padding: 20, border: "1px solid #eee" }}>
-          <div style={{ fontSize: 13, color: "#888", marginBottom: 12 }}>Registrations (last 30 days)</div>
+        <div style={{ background: "#fff", borderRadius: 8, padding: 20, border: "1px solid #E5E7EB" }}>
+          <div style={{ fontSize: 13, color: "#6B7280", marginBottom: 12 }}>Registrations (last 30 days)</div>
           <ResponsiveContainer width="100%" height={200}>
             <LineChart data={registrationSeries}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#eee" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
               <XAxis dataKey="date" tick={{ fontSize: 10 }} />
               <YAxis tick={{ fontSize: 10 }} />
               <Tooltip />
@@ -310,11 +310,11 @@ export default function AdminDashboard({ supabase }) {
           </ResponsiveContainer>
         </div>
 
-        <div style={{ background: "#fff", borderRadius: 8, padding: 20, border: "1px solid #eee" }}>
-          <div style={{ fontSize: 13, color: "#888", marginBottom: 12 }}>Votes (last 30 days)</div>
+        <div style={{ background: "#fff", borderRadius: 8, padding: 20, border: "1px solid #E5E7EB" }}>
+          <div style={{ fontSize: 13, color: "#6B7280", marginBottom: 12 }}>Votes (last 30 days)</div>
           <ResponsiveContainer width="100%" height={200}>
             <LineChart data={voteSeries}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#eee" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
               <XAxis dataKey="date" tick={{ fontSize: 10 }} />
               <YAxis tick={{ fontSize: 10 }} />
               <Tooltip />
@@ -326,32 +326,32 @@ export default function AdminDashboard({ supabase }) {
 
       {/* Top-5 snapshots -- full top-20/top-10 tables live on the Logs tab */}
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 24 }}>
-        <div style={{ background: "#fff", borderRadius: 8, padding: 20, border: "1px solid #eee" }}>
-          <div style={{ fontSize: 13, color: "#888", marginBottom: 12 }}>Top 5 Questions by Votes</div>
+        <div style={{ background: "#fff", borderRadius: 8, padding: 20, border: "1px solid #E5E7EB" }}>
+          <div style={{ fontSize: 13, color: "#6B7280", marginBottom: 12 }}>Top 5 Questions by Votes</div>
           {topVotes.length === 0 ? (
-            <div style={{ color: "#999", fontSize: 13 }}>No votes yet.</div>
+            <div style={{ color: "#9CA3AF", fontSize: 13 }}>No votes yet.</div>
           ) : (
             <ol style={{ margin: 0, paddingLeft: 18, fontSize: 13 }}>
               {topVotes.map((q) => (
                 <li key={q.id} style={{ marginBottom: 8 }}>
                   <span style={{ color: "#1a1a1a" }}>{q.text}</span>{" "}
-                  <span style={{ color: "#888" }}>— {q.voteCount} votes</span>
+                  <span style={{ color: "#6B7280" }}>— {q.voteCount} votes</span>
                 </li>
               ))}
             </ol>
           )}
         </div>
 
-        <div style={{ background: "#fff", borderRadius: 8, padding: 20, border: "1px solid #eee" }}>
-          <div style={{ fontSize: 13, color: "#888", marginBottom: 12 }}>Top 5 Questions by Comments</div>
+        <div style={{ background: "#fff", borderRadius: 8, padding: 20, border: "1px solid #E5E7EB" }}>
+          <div style={{ fontSize: 13, color: "#6B7280", marginBottom: 12 }}>Top 5 Questions by Comments</div>
           {topComments.length === 0 ? (
-            <div style={{ color: "#999", fontSize: 13 }}>No comments yet.</div>
+            <div style={{ color: "#9CA3AF", fontSize: 13 }}>No comments yet.</div>
           ) : (
             <ol style={{ margin: 0, paddingLeft: 18, fontSize: 13 }}>
               {topComments.map((q) => (
                 <li key={q.id} style={{ marginBottom: 8 }}>
                   <span style={{ color: "#1a1a1a" }}>{q.text}</span>{" "}
-                  <span style={{ color: "#888" }}>— {q.commentCount} comments</span>
+                  <span style={{ color: "#6B7280" }}>— {q.commentCount} comments</span>
                 </li>
               ))}
             </ol>
@@ -363,16 +363,16 @@ export default function AdminDashboard({ supabase }) {
             received. goldStarCount called out separately since Gold
             Star is the one award Aidan specifically wants to be able to
             say a comment "won." */}
-        <div style={{ background: "#fff", borderRadius: 8, padding: 20, border: "1px solid #eee" }}>
-          <div style={{ fontSize: 13, color: "#888", marginBottom: 12 }}>Top 5 Most-Awarded Comments</div>
+        <div style={{ background: "#fff", borderRadius: 8, padding: 20, border: "1px solid #E5E7EB" }}>
+          <div style={{ fontSize: 13, color: "#6B7280", marginBottom: 12 }}>Top 5 Most-Awarded Comments</div>
           {topAwarded.length === 0 ? (
-            <div style={{ color: "#999", fontSize: 13 }}>No awards given yet.</div>
+            <div style={{ color: "#9CA3AF", fontSize: 13 }}>No awards given yet.</div>
           ) : (
             <ol style={{ margin: 0, paddingLeft: 18, fontSize: 13 }}>
               {topAwarded.map((c) => (
                 <li key={c.id} style={{ marginBottom: 10 }}>
                   <span style={{ color: "#1a1a1a" }}>“{truncate(c.body)}”</span>{" "}
-                  <span style={{ color: "#888" }}>
+                  <span style={{ color: "#6B7280" }}>
                     — {awardedCommentAuthorName(c)}, {c.awardCount} award{c.awardCount === 1 ? "" : "s"}
                     {c.goldStarCount > 0 ? ` (${c.goldStarCount} 🌟)` : ""}
                   </span>
