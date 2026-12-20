@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { getVoterKey } from '../lib/voterKey'
 import { useAuth } from '../hooks/useAuth'
-import { Skeleton, SkeletonCard } from '../components/ui/Skeleton'
+import { SkeletonCard } from '../components/ui/Skeleton'
 import { useLongPress, LONG_PRESS_NO_SELECT } from '../hooks/useLongPress'
 import CardActionSheet from '../components/ui/CardActionSheet'
 import PinButton from '../components/ui/PinButton'
@@ -191,7 +191,7 @@ function ShiftCard({ shift, onLongPress }) {
   )
 }
 
-function RevisitCard({ skip, navigate, onLongPress, onRevisit }) {
+function RevisitCard({ skip, onLongPress, onRevisit }) {
   const longPress = useLongPress(() => onLongPress(skip))
   return (
     <div {...longPress} style={{ background: '#FFFFFF', border: '0.5px solid #E5E7EB', borderRadius: '10px', padding: '12px 14px', ...LONG_PRESS_NO_SELECT }}>

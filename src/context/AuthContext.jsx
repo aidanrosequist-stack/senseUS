@@ -58,6 +58,9 @@ export function AuthProvider({ children }) {
   )
 }
 
+// Keeping the hook beside its provider is deliberate; this only affects
+// hot reload during local development, never the built app.
+// eslint-disable-next-line react-refresh/only-export-components
 export function useAuth() {
   const ctx = useContext(AuthContext)
   if (!ctx) {

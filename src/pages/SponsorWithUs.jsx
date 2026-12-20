@@ -58,7 +58,6 @@ const SPONSOR_CATEGORIES = [
 const FLOOR_PRICE = { region: 1500, country: 5000, global: 10000 }
 const CUSTOM_CONTENT_FEE = 500
 const DEPOSIT = 150
-const MAX_WEEKS = 4
 const EXTENSION_DISCOUNT = 0.35
 
 // Flat weekly blocks, not a per-day rate. The first 7 days is always
